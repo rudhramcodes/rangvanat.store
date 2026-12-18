@@ -1,0 +1,748 @@
+[
+  {
+    "code": "RVF-01",
+    "type": "Authentic Khadi Designer Fabric",
+    "name": "Majestic Elephant Fabric",
+    "inspiredBy": [
+      "The majestic Indian elephant",
+      "The beauty of traditional folk illustration",
+      "The harmony of India's flora & fauna"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Elephant & Nature-Inspired Digital Print",
+      "Intricate Folk-Style Line Art",
+      "Elegant Ivory & Earthy Beige Palette",
+      "Birds, Trees & Decorative Floral Motifs",
+      "Ideal for Bespoke & Designer Creations",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the majestic elephant and the enchanting flora and fauna of India, intricate folk-inspired illustrations are digitally printed on Authentic Khadi, creating a subtle yet distinctive expression of Indian heritage.",
+    "tagline": "Majestic Heritage. Naturally Khadi."
+  },
+  {
+    "code": "RVF-02",
+    "type": "Authentic Khadi Designer Fabric",
+    "name": "Peacock Garden Fabric",
+    "inspiredBy": [
+      "The timeless elegance of the Indian peacock",
+      "The serenity of blooming gardens",
+      "The beauty of nature in neutral tones"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Peacock & Floral Digital Print",
+      "Elegant Beige & Ivory Palette",
+      "Nature-Inspired All-Over Pattern",
+      "Soft, Earthy Contemporary Aesthetic",
+      "Ideal for Bespoke & Designer Creations",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the graceful peacock amidst blooming foliage, this delicate digital print transforms Authentic Khadi into an understated expression of Indian nature and contemporary luxury.",
+    "tagline": "Nature's Grace. Woven in Khadi."
+  },
+  {
+    "code": "RVF-03",
+    "type": "Authentic Khadi Designer Fabric",
+    "name": "Jute Border Floral Fabric",
+    "inspiredBy": [
+      "The raw beauty of natural textures",
+      "The simplicity of Indian floral motifs",
+      "The warmth of earthy craftsmanship"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Delicate Floral Digital Print",
+      "Natural Jute-Effect Border",
+      "Elegant Ivory & Earthy Beige Palette",
+      "Textured Heritage-Inspired Finish",
+      "Ideal for Bespoke & Designer Creations",
+      "Crafted in India"
+    ],
+    "story": "Delicate floral motifs meet a rustic jute-effect border on Authentic Khadi, creating a refined designer fabric that blends natural texture with contemporary elegance.",
+    "tagline": "Earthy Texture. Timeless Khadi."
+  },
+  {
+    "code": "RVF-04",
+    "type": "Authentic Khadi Designer Fabric",
+    "name": "Garden Stories Fabric",
+    "inspiredBy": [
+      "The serenity of India's garden landscapes",
+      "The graceful beauty of birds & blossoms",
+      "The timeless charm of nature-inspired artistry"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Nature-Inspired Digital Print",
+      "Delicate Tree, Bird & Floral Motifs",
+      "Statement Botanical Border",
+      "Elegant Ivory & Earthy Beige Palette",
+      "Heritage-Inspired Contemporary Design",
+      "Ideal for Bespoke & Designer Creations",
+      "Crafted in India"
+    ],
+    "story": "Inspired by serene Indian gardens, graceful birds, flowering trees, and delicate botanical forms come together in an earthy digital print on Authentic Khadi, finished with a statement nature-inspired border.",
+    "tagline": "Garden Stories. Woven in Khadi."
+  },
+  {
+    "code": "RVC-01",
+    "type": "Authentic Khadi Corset",
+    "name": "Krishna Lotus Corset",
+    "inspiredBy": [
+      "The grace of Krishna",
+      "The purity of the Lotus",
+      "The sacred simplicity of Tulsi"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Lotus-Inspired Hand Embroidery",
+      "Traditional Amlo Tanko Embroidery",
+      "Original Tulsi Bead Embellishments",
+      "Contemporary Corset Silhouette",
+      "Handcrafted in India"
+    ],
+    "story": "",
+    "tagline": ""
+  },
+  {
+    "code": "RVC-02",
+    "type": "Authentic Khadi Co-ord Set",
+    "name": "Folk Geometry Co-ord Set",
+    "inspiredBy": [
+      "The bold geometry of Indian folk artistry",
+      "The warmth of earthy tones",
+      "The beauty of handcrafted traditions"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Heritage-Inspired Hand Painting",
+      "Earthy Brown & Beige Geometric Motifs",
+      "Natural Wooden Button Detailing",
+      "Contemporary Shirt & Pant Silhouette",
+      "Hand-Painted & Crafted in India"
+    ],
+    "story": "Inspired by the rhythmic geometry and earthy palette of Indian folk artistry, individually hand-painted on Authentic Khadi, complemented with natural wooden buttons for a contemporary co-ord look.",
+    "tagline": "Earthy Roots. Modern Rhythm."
+  },
+  {
+    "code": "RVC-03",
+    "type": "Authentic Khadi Co-ord Set",
+    "name": "Seven Chakra Co-ord Set",
+    "inspiredBy": [
+      "The harmony of the Seven Chakras",
+      "The balance of mind, body & spirit",
+      "The vibrant energy of inner well-being"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Hand-Painted Seven Chakra-Inspired Detailing",
+      "Seven Chakra Wooden Buttons",
+      "Vibrant Symbolic Colour Accents",
+      "Contemporary Co-ord Silhouette",
+      "Hand-Painted & Crafted in India"
+    ],
+    "story": "Inspired by the Seven Chakras, symbolizing balance, energy, and inner harmony, hand-painted on Authentic Khadi and thoughtfully detailed with Seven Chakra wooden buttons for the modern woman.",
+    "tagline": "Seven Energies. One Harmony."
+  },
+  {
+    "code": "RVC-04",
+    "type": "Authentic Khadi Co-ord Set",
+    "name": "Pearl Blossom Co-ord Set",
+    "inspiredBy": [
+      "The freshness of delicate blossoms",
+      "The purity of white Khadi",
+      "The timeless elegance of pearls"
+    ],
+    "features": [
+      "100% Authentic White Khadi",
+      "Delicate Floral Hand Embroidery",
+      "Soft Blue & Green Thread Detailing",
+      "Hand-Applied Pearl Embellishments",
+      "Contemporary Co-ord Silhouette",
+      "Handcrafted in India"
+    ],
+    "story": "Inspired by the rhythmic geometry and earthy palette of Indian folk artistry, individually hand-painted on Authentic Khadi, complemented with natural wooden buttons for a contemporary co-ord look.",
+    "tagline": "Earthy Roots. Modern Rhythm."
+  },
+  {
+    "code": "RVC-05",
+    "type": "Authentic Denim Khadi Co-ord Set",
+    "name": "Folk Nature Denim Co-ord Set",
+    "inspiredBy": [
+      "The untamed beauty of Indian nature",
+      "The storytelling charm of folk art",
+      "The bold spirit of modern India"
+    ],
+    "features": [
+      "100% Authentic Denim Khadi",
+      "Exclusive Heritage-Inspired Digital Print",
+      "Artistic Birds, Blooms & Botanical Motifs",
+      "Rich Terracotta & Earth-Toned Detailing",
+      "Contemporary Co-ord Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Where the rugged character of Denim Khadi meets the poetic beauty of Indian nature, digitally illustrated with birds and blossoms, creating a bold dialogue between heritage and contemporary fashion.",
+    "tagline": "Denim Reimagined. Heritage Reborn."
+  },
+  {
+    "code": "RVC-06",
+    "type": "Authentic Khadi Co-ord Set",
+    "name": "Assamese Gamosa Co-ord Set",
+    "inspiredBy": [
+      "The heritage of Assamese Gamosa",
+      "Traditional geometric folk motifs",
+      "The textile artistry of Northeast India"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Gamosa-Inspired Machine Embroidery",
+      "Traditional Geometric Folk Motifs",
+      "Rich Maroon Thread Detailing",
+      "Embroidered Collar & Border Accents",
+      "Contemporary Co-ord Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the rich textile heritage of Assam, this Authentic Khadi co-ord features machine embroidery inspired by traditional Gamosa geometric motifs, thoughtfully reimagined for the contemporary woman.",
+    "tagline": "Threads of Assam. Spirit of Modern India."
+  },
+  {
+    "code": "RVC-07",
+    "type": "Authentic Khadi Co-ord Set",
+    "name": "Sacred Geometry Co-ord Set",
+    "inspiredBy": [
+      "The rhythm of sacred Indian geometry",
+      "The serenity of ivory Khadi",
+      "The beauty of repetition & balance"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Sacred Geometry-Inspired Machine Embroidery",
+      "Rhythmic Petal Border Detailing",
+      "Earthy Brown & Ochre Thread Accents",
+      "Fabric-Covered Buttons",
+      "Sculpted Statement Sleeves",
+      "Contemporary Co-ord Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the rhythm, symmetry, and balance of Indian ornamental geometry, delicately machine-embroidered along the edges of Authentic Khadi, where minimalism becomes the canvas for heritage.",
+    "tagline": "Sacred Rhythm. Modern Form."
+  },
+  {
+    "code": "RVJ-01",
+    "type": "Authentic Khadi Jacket",
+    "name": "Elephant Mandala Jacket",
+    "inspiredBy": [
+      "The gentle strength of the Indian elephant",
+      "The meditative beauty of Mandala art",
+      "The timeless harmony of black & ivory"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Elephant & Mandala-Inspired Hand Painting",
+      "Intricate Black-on-Ivory Artistic Detailing",
+      "Contrast Black Border Accents",
+      "Contemporary Sleeveless Jacket Silhouette",
+      "Individually Hand-Painted & Crafted in India"
+    ],
+    "story": "Inspired by the strength and wisdom of the elephant and the harmony of Mandala-inspired artistry, individually hand-painted on Authentic Khadi, creating a bold yet timeless statement for the modern wardrobe.",
+    "tagline": "Wisdom in Art. Heritage in Style."
+  },
+  {
+    "code": "RVJ-02",
+    "type": "Authentic Khadi Jacket With Shirt",
+    "name": "Heritage Geometry Jacket Set",
+    "inspiredBy": [
+      "The bold geometry of Indian textile traditions",
+      "The vibrant rhythm of tribal artistry",
+      "The harmony of heritage & contemporary layering"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Heritage-Inspired Machine Embroidered Jacket",
+      "Vibrant Geometric Motifs",
+      "Rich Red, Navy & Mustard Thread Detailing",
+      "Coordinated Authentic Khadi Shirt",
+      "Natural Button Detailing",
+      "Contemporary Layered Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the bold geometry and vibrant rhythm of Indian textile artistry, machine-embroidered on Authentic Khadi and paired with a refined Khadi shirt, creating a distinctive contemporary layered ensemble.",
+    "tagline": "Layered in Heritage. Styled for Today."
+  },
+  {
+    "code": "RVJ-03",
+    "type": "Authentic Denim Khadi Long Jacket",
+    "name": "Denim Bloom Long Jacket",
+    "inspiredBy": [
+      "The serenity of blue & ivory",
+      "The beauty of India's blooming gardens",
+      "The contemporary character of Denim Khadi"
+    ],
+    "features": [
+      "100% Authentic Denim Khadi",
+      "Floral-Inspired Digital Print",
+      "Delicate Blue-on-Ivory Botanical Motifs",
+      "Minimal Solid Khadi Border Detailing",
+      "Contemporary Long Jacket Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Where the distinctive texture of Denim Khadi meets the serenity of blooming florals, digitally printed in graceful blue tones and reimagined as a contemporary long jacket.",
+    "tagline": "Denim in Bloom. Heritage in Motion."
+  },
+  {
+    "code": "RVJ-04",
+    "type": "Authentic Khadi Jacket With Open Shirt",
+    "name": "Folk Rhythm Jacket Set",
+    "inspiredBy": [
+      "The bold rhythm of Indian geometric artistry",
+      "The vibrant beauty of nature & folk expression",
+      "The freedom of contemporary layering"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Heritage-Inspired Digital Print",
+      "Geometric, Floral & Nature-Inspired Motifs",
+      "Rich Earthy & Vibrant Colour Palette",
+      "Statement Jacket with Coordinated Open Shirt",
+      "Contemporary Layered Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the vibrant geometry, flora, and artistic rhythms of India, digitally printed on Authentic Khadi and reimagined as a statement jacket paired with a flowing open shirt, bringing heritage into a bold contemporary form.",
+    "tagline": "Heritage Unbound. Style Reimagined."
+  },
+  {
+    "code": "RVJ-05",
+    "type": "Authentic Khadi Jacket",
+    "name": "Tribal Spirit Jacket",
+    "inspiredBy": [
+      "The simplicity of Indian tribal life",
+      "The harmony between people & nature",
+      "The joyful colours of folk expression"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Tribal-Inspired Digital Print",
+      "Human, Bird, Tree & Nature Motifs",
+      "Vibrant Teal, Mustard & Orange Accents",
+      "Hand-Applied Natural Cowrie Shell Embellishments",
+      "Contemporary Sleeveless Jacket Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the joyful spirit of Indian tribal life and its deep connection with nature, digitally printed on Authentic Khadi and enhanced with hand-applied natural cowrie shells, bringing traditional folk expression into contemporary wearable art.",
+    "tagline": "Tribal Spirit. Wearable Art."
+  },
+  {
+    "code": "RVJ-06",
+    "type": "Authentic Khadi Long Jacket",
+    "name": "Mirror Work Long Jacket",
+    "inspiredBy": [
+      "The purity of ivory Khadi",
+      "The sparkle of traditional mirror artistry",
+      "The sophistication of contemporary tailoring"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Mirror-Work Inspired Border Detailing",
+      "Intricate White-on-White Embroidery",
+      "Reflective Mirror Embellishments",
+      "Statement Belted Long Jacket Silhouette",
+      "Contemporary Tailored Finish",
+      "Handcrafted in India"
+    ],
+    "story": "Inspired by the luminous beauty of traditional Indian mirror work, delicately crafted in a monochromatic ivory palette on Authentic Khadi, transforming heritage embellishment into refined contemporary luxury.",
+    "tagline": "Reflecting Heritage. Defining Elegance."
+  },
+  {
+    "code": "RVJ-07",
+    "type": "Authentic Khadi Jacket",
+    "name": "Indian Floral Jacket",
+    "inspiredBy": [
+      "The timeless beauty of Indian florals",
+      "The elegance of nature in bloom",
+      "The harmony of simplicity & craftsmanship"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Floral Machine Embroidery",
+      "Rich Maroon Thread Detailing",
+      "Delicate Contrast Edge Finish",
+      "Contemporary Sleeveless Jacket Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the timeless beauty of blooming Indian florals, intricately embroidered in rich maroon threads on Authentic Khadi and shaped into a contemporary jacket that celebrates nature with understated elegance.",
+    "tagline": "Nature in Bloom. Heritage in Style."
+  },
+  {
+    "code": "RVJ-08",
+    "type": "Authentic Khadi Designer Jacket",
+    "name": "Ivory Mirror-Work Jacket",
+    "inspiredBy": [
+      "The purity of ivory Khadi",
+      "The elegance of contemporary Indian minimalism",
+      "The beauty of delicate handcrafted details"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Delicate Mirror-Work Detailing",
+      "Elegant Lapel Collar",
+      "Statement Layered Hemline",
+      "Waist-Tie Belt*",
+      "Contemporary Jacket Silhouette",
+      "Handcrafted in India"
+    ],
+    "story": "Authentic Khadi is elevated with delicate mirror-work detailing and a modern layered silhouette, creating an understated statement of Indian craftsmanship and contemporary elegance.",
+    "tagline": "Pure Khadi. Refined Elegance."
+  },
+  {
+    "code": "RVD-01",
+    "type": "Authentic Khadi Long Dress",
+    "name": "Geometric Heritage Long Dress",
+    "inspiredBy": [
+      "The vibrant colours of India",
+      "The rhythm of geometric artistry",
+      "The timeless beauty of indigenous textile traditions"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Heritage-Inspired Digital Print",
+      "Vibrant Geometric Motifs",
+      "Symmetrical Border Detailing",
+      "Contemporary Floor-Length Silhouette",
+      "Handcrafted in India"
+    ],
+    "story": "Inspired by India's vibrant colours and rhythmic geometric artistry, digitally printed on Authentic Khadi and transformed into an elegant silhouette for the modern woman.",
+    "tagline": "Vibrant Heritage. Modern Elegance."
+  },
+  {
+    "code": "RVD-02",
+    "type": "Authentic Khadi Long Dress",
+    "name": "Tree of Life Long Dress",
+    "inspiredBy": [
+      "The timeless Tree of Life",
+      "The strength of our roots",
+      "Growth, prosperity & new beginnings"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Tree of Life-Inspired Machine Embroidery",
+      "Earthy Gold & Brown Thread Detailing",
+      "Nature-Inspired Motifs",
+      "Contemporary Floor-Length Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by India's vibrant colours and rhythmic geometric artistry, digitally printed on Authentic Khadi and transformed into an elegant silhouette for the modern woman.",
+    "tagline": "Vibrant Heritage. Modern Elegance."
+  },
+  {
+    "code": "RVD-03",
+    "type": "Authentic Khadi Midi Dress",
+    "name": "White Floral Midi Dress",
+    "inspiredBy": [
+      "The delicacy of Indian floral artistry",
+      "The purity of white Khadi",
+      "The elegance of timeless craftsmanship"
+    ],
+    "features": [
+      "100% Authentic White Khadi",
+      "Floral-Inspired Machine Embroidery",
+      "Elegant Blue Thread Detailing",
+      "Embroidery Inspired by Traditional Border Motifs",
+      "Contemporary Midi-Length Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by delicate floral motifs and the serene purity of white, beautifully machine-embroidered on Authentic Khadi and reimagined as a contemporary midi dress for the modern woman.",
+    "tagline": "Pure Heritage. Contemporary Grace."
+  },
+  {
+    "code": "RVD-04",
+    "type": "Authentic Khadi Long Dress",
+    "name": "Vibrant Garden Long Dress",
+    "inspiredBy": [
+      "The vibrant gardens of India",
+      "The beauty of birds, blooms & nature",
+      "The richness of Indian decorative artistry"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Heritage-Inspired Digital Print",
+      "Birds, Floral & Nature-Inspired Motifs",
+      "Vibrant Multicolour Panel Detailing",
+      "Contemporary Floor-Length Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by India's vibrant colours and rhythmic geometric artistry, digitally printed on Authentic Khadi and transformed into an elegant silhouette for the modern woman.",
+    "tagline": "Vibrant Heritage. Modern Elegance."
+  },
+  {
+    "code": "RVD-05",
+    "type": "Authentic Khadi Midi Dress",
+    "name": "Folk Geometry Midi Dress",
+    "inspiredBy": [
+      "The bold geometry of Indian folk artistry",
+      "The warmth of earthy colours",
+      "The rhythm of traditional patterns"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Heritage-Inspired Hand Painting",
+      "Intricate Geometric Motifs",
+      "Earthy & Vibrant Colour Detailing",
+      "Contemporary Midi-Length Silhouette",
+      "Hand-Painted & Crafted in India"
+    ],
+    "story": "Inspired by the bold geometry and earthy colours of traditional Indian artistry, individually hand-painted on Authentic Khadi and reimagined in a contemporary midi silhouette for the modern woman.",
+    "tagline": "Painted by Hand. Rooted in Heritage."
+  },
+  {
+    "code": "RVD-06",
+    "type": "Authentic Khadi Skirt & Top",
+    "name": "Pastel Blossom Skirt & Top",
+    "inspiredBy": [
+      "The charm of youthful femininity",
+      "The softness of blooming flowers",
+      "The freshness of pastel colours"
+    ],
+    "features": [
+      "100% Authentic White Khadi",
+      "Pastel Floral Machine Embroidery",
+      "Delicate Pink, Lavender & Green Thread Detailing",
+      "Scalloped Embroidered Accents",
+      "Fresh & Girlish Skirt-Top Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by delicate blossoms, soft pastel hues, and the playful charm of youthful femininity, beautifully machine-embroidered on Authentic White Khadi for a fresh, graceful, and contemporary look.",
+    "tagline": "Playful Blooms. Timeless Khadi."
+  },
+  {
+    "code": "RVB-01",
+    "type": "Authentic Khadi Designer Bottom",
+    "name": "Shankh Designer Bottom",
+    "inspiredBy": [
+      "The sacred Shankh (Conch)",
+      "The simplicity of Indian spiritual artistry"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Shankh-Inspired Hand-Painted Motifs",
+      "Minimal All-Over Artistic Detailing",
+      "Elegant Ivory & Earthy Maroon Palette",
+      "Contemporary Flared Bottom Silhouette",
+      "Hand-Painted & Handcrafted in India"
+    ],
+    "story": "Inspired by the Shankh, a timeless symbol of purity and auspiciousness, delicate motifs are individually hand-painted on Authentic Khadi, blending spiritual heritage with contemporary style.",
+    "tagline": "Sacred Symbol. Contemporary Khadi."
+  },
+  {
+    "code": "RVB-02",
+    "type": "Authentic Raw Denim Khadi Bottom",
+    "name": "Raw Denim Flared Bottom",
+    "inspiredBy": [
+      "The raw character of Khadi",
+      "The simplicity of contemporary denim styling"
+    ],
+    "features": [
+      "100% Authentic Raw Denim Khadi",
+      "Minimal Plain Design",
+      "Contrast Stitch-Line Detailing",
+      "Functional Front Pockets",
+      "Contemporary Flared Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Authentic Raw Denim Khadi is shaped into a clean flared bottom with minimal detailing, bringing together the soul of Khadi and the effortless character of denim.",
+    "tagline": "Raw Khadi. Modern Form."
+  },
+  {
+    "code": "RVS-01",
+    "type": "Authentic Khadi Designer Saree",
+    "name": "Patola Saree",
+    "inspiredBy": [
+      "The timeless beauty of Patola artistry",
+      "The vibrant colours of Gujarat's textile heritage",
+      "The richness of traditional Indian craftsmanship"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Patola-Inspired Digital Print",
+      "Traditional Embroidery Detailing",
+      "Intricate Mirror & Decorative Handwork",
+      "Rich Green, Red & Multicolour Heritage Palette",
+      "Handcrafted Tassel Embellishments",
+      "Coordinated Designer Blouse",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the vibrant visual language of Gujarat's Patola tradition, traditional motifs are reimagined through digital printing on Authentic Khadi and enriched with embroidery, mirror detailing, and handcrafted tassels, bringing Gujarati textile heritage into a distinctive contemporary expression.",
+    "tagline": "Patola Inspired. Khadi Reimagined."
+  },
+  {
+    "code": "RVS-02",
+    "type": "Authentic Khadi Designer Saree",
+    "name": "Ramayana Chaupai Saree",
+    "inspiredBy": [
+      "The timeless wisdom of the Ramayana",
+      "The sacred beauty of Indian storytelling",
+      "The artistic expression of Mehndi-inspired illustration"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "51 Ramayana Chaupais Artistically Presented",
+      "MehndiCultr Ramayana-Inspired Digital Print",
+      "Ramayana Scenes Illustrated in Mehndi Art Style",
+      "Intricate Narrative & Sacred Motifs",
+      "Elegant Ivory & Earthy Gold Palette",
+      "Heritage Storytelling Pallu",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the sacred journey of the Ramayana, 51 Chaupais are artistically presented alongside Mehndi-inspired illustrations and digitally printed on Authentic Khadi, transforming scripture, art, and textile heritage into a soulful piece of wearable storytelling.",
+    "tagline": "51 Chaupais. One Sacred Story. Woven into Khadi."
+  },
+  {
+    "code": "RVDT-01",
+    "type": "Authentic Khadi Designer Dupatta",
+    "name": "Krishna Peacock Dupatta",
+    "inspiredBy": [
+      "The divine grace of Krishna",
+      "The timeless symbolism of the peacock feather",
+      "The spiritual beauty of Indian heritage"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Handcrafted Peacock Feather Embroidery",
+      "Traditional Khat Work Detailing",
+      "Krishna-Inspired Sacred Motifs",
+      "Rich Royal Blue Contrast Panels",
+      "Traditional Gold Heritage Border",
+      "Intricate Handcrafted Embellishments",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the divine connection between Lord Krishna and the peacock feather, this Authentic Khadi dupatta combines handcrafted peacock feather embroidery, traditional Khat work, sacred motifs, and royal detailing, transforming Khadi into a soulful expression of Indian heritage.",
+    "tagline": "Divine Threads. Timeless Devotion."
+  },
+  {
+    "code": "RVDT-02",
+    "type": "Authentic Khadi Designer Dupatta",
+    "name": "Jamdani Blossom Dupatta",
+    "inspiredBy": [
+      "The timeless artistry of Jamdani",
+      "The delicate beauty of birds & blossoms",
+      "The poetic harmony of Indian nature"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Jamdani-Inspired Digital Print",
+      "Delicate Bird, Floral & Nature Motifs",
+      "Heritage-Inspired Geometric Layout",
+      "Soft Pastel Colour Palette",
+      "Handcrafted Tassel Detailing",
+      "Elegant Decorative Border",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the timeless visual language of Jamdani, delicate birds, blossoms, and nature-inspired motifs are digitally interpreted on Authentic Khadi and finished with handcrafted tassels, bringing traditional textile artistry into a graceful contemporary expression.",
+    "tagline": "Woven Inspiration. Contemporary Grace."
+  },
+  {
+    "code": "RVDT-03",
+    "type": "Authentic Khadi Ramayana Scarf Dupatta",
+    "name": "Ramayana Scarf Dupatta",
+    "inspiredBy": [
+      "The timeless wisdom of the Ramayana",
+      "The spiritual beauty of Indian storytelling",
+      "The artistic heritage of Mehndi & Warli art"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Ramayana-Inspired Digital Print",
+      "Traditional Mehndi & Warli Art Illustrations",
+      "Illustrated Scenes & Traditional Verses",
+      "Elegant Ivory & Earthy Gold Palette",
+      "Heritage-Inspired Border Detailing",
+      "Contemporary Scarf-Dupatta Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the timeless Ramayana, meaningful verses and narrative scenes are artistically expressed through Mehndi and Warli-inspired illustrations, thoughtfully digitally printed on Authentic Khadi, bringing India's epic storytelling and folk-art heritage into a contemporary scarf dupatta.",
+    "tagline": "Timeless Stories. Mehndi Art. Woven into Khadi."
+  },
+  {
+    "code": "RVDT-04",
+    "type": "Authentic Khadi Designer Dupatta",
+    "name": "Warli Art Dupatta",
+    "inspiredBy": [
+      "The timeless storytelling tradition of Warli Art",
+      "The simplicity of tribal life & community",
+      "The sacred harmony between people and nature"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Warli Art-Inspired Digital Print",
+      "Traditional Tribal Human & Nature Motifs",
+      "Tree of Life & Folk Storytelling Elements",
+      "Rich Wine & Natural Ivory Colour Palette",
+      "Heritage-Inspired Statement Border",
+      "Handcrafted Tassel Detailing",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the storytelling spirit of Warli Art, scenes of tribal life, nature, music, and community are digitally interpreted on Authentic Khadi, transforming an ancient visual language into a contemporary expression of wearable heritage.",
+    "tagline": "Ancient Stories. Contemporary Khadi."
+  },
+  {
+    "code": "RVDT-05",
+    "type": "Authentic Khadi Ramayana Scarf Dupatta",
+    "name": "Pichwai Scarf Dupatta",
+    "inspiredBy": [
+      "The timeless beauty of Pichwai art",
+      "The vibrant spirit of Indian folk culture",
+      "The beauty of India's flora & fauna"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Pichwai-Inspired Digital Print",
+      "Machine Embroidery Detailing",
+      "Floral, Animal & Traditional Indian Motifs",
+      "Vibrant Multicolour Heritage Border",
+      "Decorative Mirror & Embellishment Accents",
+      "Crafted in India"
+    ],
+    "story": "Inspired by the artistic richness of Pichwai and Indian folk traditions, vibrant flora, fauna and heritage motifs are digitally printed on Authentic Khadi and enhanced with machine embroidery.",
+    "tagline": "Vibrant Heritage. Art in Every Detail."
+  },
+  {
+    "code": "RVM-01",
+    "type": "Authentic Raw Denim Khadi Men's Jacket",
+    "name": "Raw Denim Modi Jacket",
+    "inspiredBy": [
+      "The understated elegance of Indian heritage",
+      "The natural character of raw Khadi",
+      "The refinement of contemporary menswear"
+    ],
+    "features": [
+      "100% Authentic Raw Denim Khadi",
+      "Heritage-Inspired Digital Print",
+      "Subtle Floral & Traditional Motifs",
+      "Elegant Ivory & Earthy Beige Palette",
+      "Fabric-Covered Buttons",
+      "Contemporary Sleeveless Modi Jacket Silhouette",
+      "Crafted in India"
+    ],
+    "story": "Subtle heritage motifs are digitally printed on Authentic Raw Denim Khadi and tailored into a contemporary men's Modi jacket, blending Indian tradition with refined modern style.",
+    "tagline": "Heritage Tailored. Modern India."
+  },
+  {
+    "code": "RVM-02",
+    "type": "Authentic Khadi Modi Jacket",
+    "name": "Charkha Modi Jacket",
+    "inspiredBy": [
+      "The timeless symbol of the Charkha",
+      "The spirit of Khadi & Swadeshi",
+      "The simplicity of Indian heritage"
+    ],
+    "features": [
+      "100% Authentic Khadi",
+      "Hand-Painted Charkha Artwork",
+      "Minimal Heritage-Inspired Design",
+      "Natural Ivory & Earthy Tones",
+      "Classic Sleeveless Modi Jacket Silhouette",
+      "Hand-Painted & Handcrafted in India"
+    ],
+    "story": "Inspired by the Charkha, a symbol of self-reliance and Swadeshi, the motif is individually hand-painted on Authentic Khadi and reimagined for contemporary Indian menswear.",
+    "tagline": "Spirit of Swadeshi. Hand-Painted on Khadi."
+  }
+]
