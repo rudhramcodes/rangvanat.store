@@ -1,1 +1,87 @@
 @import "tailwindcss";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+@import "@fontsource-variable/dm-sans/opsz.css";
+
+/* Brand tokens. Maroon + gold come straight from the logo SVG; cream is the average of the brochure linen.
+   Type: Newsreader (headings, optical sizes keep it crisp from 20px to 80px) + DM Sans (everything you read or tap).
+   Shape: controls are built from components/ui.jsx. Buttons, icon buttons and menu rows are rounded-md; text
+   inputs (search) are softer at rounded-xl. Circles only for: the cart count, the floating WhatsApp action, the
+   hero slide arrows and the Home category avatars. Product and editorial photos stay square-cornered.
+   Icons: Iconly free set (react-iconly), Curved style; brand logos (WhatsApp, Instagram) are Phosphor marks. */
+/* Large screens that are squarer than 3:2 (e.g. 1664x1160): the hero photo is cropped at the sides there,
+   so its group of models fills more of the width. */
+@custom-variant squarish (@media (min-width: 1280px) and (max-aspect-ratio: 3/2));
+
+@theme {
+  --color-maroon: #8c2901;
+  --color-maroon-deep: #5f1c00;
+  --color-gold: #cca756;
+  --color-gold-deep: #8a6a26;
+  --color-cream: #f0e8d7;
+  --color-cream-soft: #f7f2e8;
+  --color-ink: #3a1d10;
+  --color-ink-soft: #6b4a38;
+  --color-line: #ddcdb0;
+
+  --font-display: "Newsreader Variable", Georgia, serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  /* scrollbar-gutter keeps the page from jumping sideways when the drawer locks scrolling. */
+  html {
+    background: var(--color-cream); color: var(--color-ink); scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; font-optical-sizing: auto;
+  }
+  body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; min-height: 100dvh; }
+  /* Linen texture painted once behind everything: fixed, non-interactive, never repaints on scroll. */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(rgb(240 232 215 / 0.6), rgb(240 232 215 / 0.6)), var(--color-cream) url("/images/paper.webp") center / cover no-repeat;
+  }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-maroon); color: var(--color-cream-soft); }
+  :focus-visible { outline: 2px solid var(--color-maroon); outline-offset: 2px; }
+}
+
+@layer components {
+  .container-x { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .container-x { padding-inline: 2.5rem; } }
+
+  .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-gold-deep); }
+
+  /* The gold diamond divider from the brochure: line, diamond, line. */
+  .ornament { display: flex; align-items: center; gap: 0.75rem; color: var(--color-gold); }
+  .ornament::before, .ornament::after { content: ""; height: 1px; flex: 1; background: currentColor; opacity: .7; }
+  .ornament > i { width: 9px; height: 9px; border: 1px solid currentColor; rotate: 45deg; }
+
+  .band { height: 26px; background: var(--color-maroon) url("/images/band.webp") center / auto 100% repeat-x; }
+}
+
+/* Native scroll-driven reveal: no JS, skipped where unsupported or motion is reduced. */
+@keyframes reveal { from { opacity: 0; translate: 0 2rem; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] { animation: reveal linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }
+  }
+}
+
+@keyframes badge-pop { 0% { scale: .4; } 60% { scale: 1.25; } 100% { scale: 1; } }
+@keyframes slide-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes marquee { to { translate: -50% 0; } }
+.marquee { animation: marquee 40s linear infinite; }
+
+/* Reduced motion: keep state changes, drop the travel. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .marquee { animation: none; }
+}
+
+/* Height of the header stack above the hero, so the hero fills exactly the rest of the first screen. */
+:root { --chrome: 157px; }
+@media (min-width: 768px) { :root { --chrome: 101px; } }
+@media (min-width: 1280px) { :root { --chrome: 109px; } }
