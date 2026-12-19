@@ -10,7 +10,9 @@ import CategoryIcon from 'react-iconly/dist/Icons/Category.mjs'
 import ChevronDownIcon from 'react-iconly/dist/Icons/ChevronDown.mjs'
 import ChevronLeftIcon from 'react-iconly/dist/Icons/ChevronLeft.mjs'
 import ChevronRightIcon from 'react-iconly/dist/Icons/ChevronRight.mjs'
+import ChevronUpIcon from 'react-iconly/dist/Icons/ChevronUp.mjs'
 import CloseSquareIcon from 'react-iconly/dist/Icons/CloseSquare.mjs'
+import FilterIcon from 'react-iconly/dist/Icons/Filter.mjs'
 import LocationIcon from 'react-iconly/dist/Icons/Location.mjs'
 import MessageIcon from 'react-iconly/dist/Icons/Message.mjs'
 import SearchIcon from 'react-iconly/dist/Icons/Search.mjs'
@@ -30,7 +32,9 @@ export const Category = curved(CategoryIcon)
 export const ChevronDown = curved(ChevronDownIcon)
 export const ChevronLeft = curved(ChevronLeftIcon)
 export const ChevronRight = curved(ChevronRightIcon)
+export const ChevronUp = curved(ChevronUpIcon)
 export const CloseSquare = curved(CloseSquareIcon)
+export const Filter = curved(FilterIcon)
 export const Location = curved(LocationIcon)
 export const Message = curved(MessageIcon)
 export const Search = curved(SearchIcon)

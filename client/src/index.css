@@ -42,10 +42,16 @@
     content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     background: linear-gradient(rgb(240 232 215 / 0.6), rgb(240 232 215 / 0.6)), var(--color-cream) url("/images/paper.webp") center / cover no-repeat;
   }
+  /* Pages that set data-plain (the shop) use a flat ground instead of the linen. */
+  html[data-plain] { background: var(--color-cream-soft); }
+  html[data-plain] body::before { background: var(--color-cream-soft); }
   h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
   p { text-wrap: pretty; }
   ::selection { background: var(--color-maroon); color: var(--color-cream-soft); }
   :focus-visible { outline: 2px solid var(--color-maroon); outline-offset: 2px; }
+  /* Tailwind v4 dropped the pointer cursor on buttons; every clickable control gets it back. */
+  button:not(:disabled), [role="button"], select:not(:disabled), summary, label:has(input:not(:disabled)) { cursor: pointer; }
+  button:disabled, select:disabled { cursor: not-allowed; }
 }
 
 @layer components {

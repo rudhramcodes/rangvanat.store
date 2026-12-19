@@ -6,6 +6,7 @@ import Footer from './components/Footer'
 import Floating from './components/Floating'
 import { Button } from './components/ui'
 import Home from './pages/Home'
+import Shop from './pages/Shop'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -32,6 +33,8 @@ export default function App() {
         <main>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/shop" element={<Shop />} />
+            <Route path="/category/:slug" element={<Shop />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
