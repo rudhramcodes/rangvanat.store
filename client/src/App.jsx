@@ -8,6 +8,7 @@ import { Button } from './components/ui'
 import Home from './pages/Home'
 import Shop from './pages/Shop'
 import Product from './pages/Product'
+import Cart from './pages/Cart'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -37,6 +38,7 @@ export default function App() {
             <Route path="/shop" element={<Shop />} />
             <Route path="/category/:slug" element={<Shop />} />
             <Route path="/product/:slug" element={<Product />} />
+            <Route path="/cart" element={<Cart />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
