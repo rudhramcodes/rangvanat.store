@@ -15,7 +15,9 @@ import CloseSquareIcon from 'react-iconly/dist/Icons/CloseSquare.mjs'
 import FilterIcon from 'react-iconly/dist/Icons/Filter.mjs'
 import LocationIcon from 'react-iconly/dist/Icons/Location.mjs'
 import MessageIcon from 'react-iconly/dist/Icons/Message.mjs'
+import PeopleIcon from 'react-iconly/dist/Icons/People.mjs'
 import SearchIcon from 'react-iconly/dist/Icons/Search.mjs'
+import ShieldDoneIcon from 'react-iconly/dist/Icons/ShieldDone.mjs'
 import TickSquareIcon from 'react-iconly/dist/Icons/TickSquare.mjs'
 import UserIcon from 'react-iconly/dist/Icons/User.mjs'
 
@@ -37,6 +39,8 @@ export const CloseSquare = curved(CloseSquareIcon)
 export const Filter = curved(FilterIcon)
 export const Location = curved(LocationIcon)
 export const Message = curved(MessageIcon)
+export const People = curved(PeopleIcon)
 export const Search = curved(SearchIcon)
+export const ShieldDone = curved(ShieldDoneIcon)
 export const TickSquare = curved(TickSquareIcon)
 export const User = curved(UserIcon)
