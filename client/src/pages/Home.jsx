@@ -18,7 +18,7 @@ const img = (name) => `/images/home/${name}.webp`
 // - Wide screens (landscape, 768px+): full-screen banner, copy stacked over the free wall on the left.
 // - Phones and portrait tablets: the image at its own 16:9 shape across the top, with the copy, button and timer
 //   placed as on wide screens but scaled down; then the page carries on, as on Amazon or Flipkart.
-// `tone` picks copy colour over the wide banner (contrast checked: cream on sarees 11:1, ink on jackets 8:1).
+// `tone` picks copy colour over the wide banner (contrast checked: cream on sarees 11:1, cream on jackets 9:1).
 // `scrim` adds a soft shade behind wide-screen copy where the wall is too light for it (cream on terracotta: 3.9:1).
 // Only one copy block shows per screen size (the other is display:none), so each slide has one visible heading.
 // `pos` keeps the models in frame on wide screens: they stand on the right of every photo, heads near the top.
@@ -28,7 +28,7 @@ const SLIDES = [
     kicker: 'Hand-painted Khadi', title: 'Signature Co-ords', text: 'Breathable, handspun and made for every day.', cta: 'Shop co-ord sets', to: '/category/co-ord-sets',
   },
   {
-    name: 'jackets', tab: 'Jackets', tone: 'dark', scrim: false, pos: 'md:landscape:object-[95%_0%]',
+    name: 'jackets', tab: 'Jackets', tone: 'light', scrim: false, pos: 'md:landscape:object-[95%_0%]',
     // Copy block sits on the wall's left edge (its lines centred). The left model sits furthest left of the three photos, so on
     // squarer screens the copy also moves up to the free wall.
     left: true, align: 'squarish:justify-start! squarish:pt-12!',

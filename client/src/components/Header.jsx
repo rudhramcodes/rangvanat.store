@@ -40,8 +40,8 @@ function Announcement() {
   const prev = (i + MESSAGES.length - 1) % MESSAGES.length
   return (
     <div className="bg-maroon text-cream-soft">
-      <div className="container-x relative flex h-9 items-center justify-center text-[0.72rem] sm:text-[0.8rem]">
-        <p className="relative h-5 w-full overflow-hidden text-center" aria-live="polite">
+      <div className="container-x relative flex h-9 items-center text-[0.72rem] sm:text-[0.8rem]">
+        <p className="relative h-5 w-full overflow-hidden text-left lg:pr-56" aria-live="polite">
           {MESSAGES.map((m, k) => (
             <span key={m} aria-hidden={k !== i}
               className={`absolute inset-0 truncate transition duration-700 ease-(--ease-silk) ${k === i ? 'translate-y-0 opacity-100' : k === prev ? '-translate-y-3 opacity-0' : 'translate-y-3 opacity-0'}`}>{m}</span>
