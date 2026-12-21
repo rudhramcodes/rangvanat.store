@@ -1,4 +1,4 @@
-// End-to-end API check. Start the server first (npm run dev), then: npm run check
+// End-to-end API check. Start the server first (npm run dev), then: npm run check (from server/)
 // Creates one throwaway customer, one test order and one test product, and cleans up the product.
 import assert from 'node:assert/strict'
 
@@ -27,6 +27,16 @@ assert.equal(featured.data.total, 6)
 const product = await call(`/products/${coords.data.items[2].slug}`)
 assert.equal(product.data.category.slug, 'co-ord-sets')
 assert.equal((await call('/products/nope')).status, 404)
+
+// Zod: bad input is a 400 with field errors, and still carries `error` for the client
+const shortPw = await call('/auth/register', { method: 'POST', body: { name: 'X', email: 'x@example.com', password: 'short' } })
+assert.equal(shortPw.status, 400)
+assert.equal(shortPw.data.message, 'Validation failed')
+assert.equal(shortPw.data.error, 'Password must be at least 8 characters')
+assert.deepEqual(shortPw.data.errors, [{ field: 'password', message: 'Password must be at least 8 characters' }])
+assert.equal((await call('/products?limit=abc')).status, 400)
+assert.equal((await call('/products?sort=bogus')).status, 400)
+assert.equal((await call('/orders', { method: 'POST', body: { items: [] } })).data.errors.some((e) => e.field === 'items'), true)
 
 // Not logged in: admin routes blocked
 assert.equal((await call('/products', { method: 'POST', body: { code: 'X' } })).status, 403)
@@ -66,7 +76,7 @@ const shipped = await call(`/orders/${placed.data._id}`, { method: 'PATCH', cook
 assert.equal(shipped.data.status, 'shipped')
 
 const form = new FormData()
-form.append('images', new Blob([await (await import('node:fs/promises')).readFile('seed/images/rvf-01.webp')], { type: 'image/webp' }), 'a.webp')
+form.append('images', new Blob([await (await import('node:fs/promises')).readFile(new URL('../seed/images/rvf-01.webp', import.meta.url))], { type: 'image/webp' }), 'a.webp')
 const up = await call('/upload', { method: 'POST', cookie: admin, form })
 assert.equal(up.status, 201)
 assert.match(up.data.urls[0], /^\/uploads\/products\/.+\.webp$/)

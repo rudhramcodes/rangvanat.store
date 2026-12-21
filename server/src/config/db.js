@@ -1,0 +1,28 @@
+
+import mongoose from "mongoose";
+import { env } from "./env.js";
+
+export const connectDB = async () => {
+  try {
+    const connection = await mongoose.connect(env.MONGO_URI);
+
+    console.log(
+      `MongoDB connected: ${connection.connection.host}`
+    );
+
+    return connection;
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+    throw error;
+  }
+};
+
+export const disconnectDB = async () => {
+  try {
+    await mongoose.disconnect();
+    console.log("MongoDB disconnected successfully.");
+  } catch (error) {
+    console.error("MongoDB disconnection failed:", error.message);
+    throw error;
+  }
+};
