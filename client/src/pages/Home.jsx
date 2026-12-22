@@ -196,6 +196,9 @@ const groupUnderline = 'relative after:absolute after:inset-x-0 after:-bottom-0.
 
 // Still in the shop and menus, just not on the Home row.
 const HIDDEN_CATEGORIES = ['menswear', 'designer-fabrics']
+// Square 320px photos made for the circles (public/images/home/cat-<slug>.webp); others use the category's own image.
+const CATEGORY_PHOTOS = ['co-ord-sets', 'jackets', 'dresses', 'sarees', 'dupattas', 'bottoms', 'menswear']
+const categoryPhoto = (c) => CATEGORY_PHOTOS.includes(c.slug) ? img(`cat-${c.slug}`) : c.image
 
 function CategoryCircles() {
   const { data, error } = useApi('/categories')
@@ -216,7 +219,7 @@ function CategoryCircles() {
             {c ? (
               <Link to={`/category/${c.slug}`} className="group flex flex-col items-center text-center">
                 <div className="aspect-square w-full max-w-40 overflow-hidden rounded-full bg-cream">
-                  {c.image && <img src={c.image} alt="" loading="lazy" className="size-full object-cover object-top transition-transform duration-500 ease-(--ease-silk) group-hover:scale-[1.03]" />}
+                  {categoryPhoto(c) && <img src={categoryPhoto(c)} alt="" loading="lazy" width="320" height="320" className="size-full object-cover object-top transition-transform duration-500 ease-(--ease-silk) group-hover:scale-[1.03]" />}
                 </div>
                 <p className="mt-3 inline-flex items-center gap-1 text-[0.8rem] font-medium leading-snug text-ink transition-colors group-hover:text-maroon sm:text-sm md:text-[0.95rem]">
                   <span className={groupUnderline}>{c.name}</span>
