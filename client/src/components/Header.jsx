@@ -20,7 +20,8 @@ const stagger = (i, base, step) => ({ transitionDelay: `${base + i * step}ms` })
 // Underline grows from the left on hover and stays under the current page or the open menu.
 const navLink = 'relative inline-flex items-center gap-1 py-2 text-[0.95rem] font-medium text-ink transition-colors duration-200 hover:text-maroon aria-[current=page]:text-maroon data-[open=true]:text-maroon after:absolute after:inset-x-0 after:bottom-0.5 after:h-[1.5px] after:origin-right after:scale-x-0 after:bg-maroon after:transition-transform after:duration-300 after:ease-(--ease-silk) hover:after:origin-left hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 data-[open=true]:after:scale-x-100'
 const menuHeading = 'text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft'
-const menuLink = 'text-[0.95rem] text-ink transition-colors hover:text-maroon'
+// Same left-to-right underline as navLink.
+const menuLink = 'relative inline-block text-[0.95rem] text-ink transition-colors hover:text-maroon after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:origin-right after:scale-x-0 after:bg-maroon after:transition-transform after:duration-300 after:ease-(--ease-silk) hover:after:origin-left hover:after:scale-x-100 focus-visible:after:scale-x-100'
 
 function useEscape(active, fn) {
   useEffect(() => {
@@ -134,7 +135,7 @@ function MegaMenu({ open, close, categories, hover }) {
           </div>
           <p className="mt-3 font-display text-xl text-ink">The Design Story Lookbook</p>
           <p className="mt-0.5 inline-flex items-center gap-1.5 text-sm text-ink-soft group-hover:text-maroon">
-            36 handcrafted pieces <span className="flex transition-transform group-hover:translate-x-1"><ArrowRight size={15} /></span>
+            <span className="relative after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:origin-right after:scale-x-0 after:bg-maroon after:transition-transform after:duration-300 after:ease-(--ease-silk) group-hover:after:origin-left group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100">36 handcrafted pieces</span> <span className="flex transition-transform group-hover:translate-x-1"><ArrowRight size={15} /></span>
           </p>
         </Link>
       </div>
@@ -269,7 +270,8 @@ export default function Header() {
 
           <Search id="search-desktop" className="ml-auto hidden w-full max-w-xl md:block xl:max-w-sm" />
           <div className="-mr-2.5 ml-auto flex items-center md:ml-0">
-            <IconButton to="/account" label="Account"><User size={24} /></IconButton>
+            {/* Below 360px the bar can't fit it; Account stays in the drawer. */}
+            <IconButton to="/account" label="Account" className="max-[360px]:hidden"><User size={24} /></IconButton>
             <IconButton to="/cart" label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}>
               <Bag2 size={24} />
               <CountBadge count={count} />

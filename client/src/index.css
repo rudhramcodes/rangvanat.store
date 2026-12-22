@@ -9,9 +9,6 @@
    inputs (search) are softer at rounded-xl. Circles only for: the cart count, the floating WhatsApp action, the
    hero slide arrows and the Home category avatars. Product and editorial photos stay square-cornered.
    Icons: Iconly free set (react-iconly), Curved style; brand logos (WhatsApp, Instagram) are Phosphor marks. */
-/* Large screens that are squarer than 3:2 (e.g. 1664x1160): the hero photo is cropped at the sides there,
-   so its group of models fills more of the width. */
-@custom-variant squarish (@media (min-width: 1280px) and (max-aspect-ratio: 3/2));
 
 @theme {
   --color-maroon: #8c2901;
@@ -19,7 +16,7 @@
   --color-gold: #cca756;
   --color-gold-deep: #8a6a26;
   --color-cream: #f0e8d7;
-  --color-cream-soft: #f7f2e8;
+  --color-cream-soft: #fbf9f5; /* near-white page ground */
   --color-ink: #3a1d10;
   --color-ink-soft: #6b4a38;
   --color-line: #ddcdb0;
@@ -28,23 +25,16 @@
   --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
   --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-swipe: cubic-bezier(0.22, 1, 0.36, 1); /* hero slider ease-out: fast start that carries the finger's speed, soft stop */
 }
 
 @layer base {
   /* scrollbar-gutter keeps the page from jumping sideways when the drawer locks scrolling. */
   html {
-    background: var(--color-cream); color: var(--color-ink); scrollbar-gutter: stable;
+    background: var(--color-cream-soft); color: var(--color-ink); scrollbar-gutter: stable;
     -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; font-optical-sizing: auto;
   }
   body { font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; min-height: 100dvh; }
-  /* Linen texture painted once behind everything: fixed, non-interactive, never repaints on scroll. */
-  body::before {
-    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(rgb(240 232 215 / 0.6), rgb(240 232 215 / 0.6)), var(--color-cream) url("/images/paper.webp") center / cover no-repeat;
-  }
-  /* Pages that set data-plain (the shop) use a flat ground instead of the linen. */
-  html[data-plain] { background: var(--color-cream-soft); }
-  html[data-plain] body::before { background: var(--color-cream-soft); }
   h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
   p { text-wrap: pretty; }
   ::selection { background: var(--color-maroon); color: var(--color-cream-soft); }

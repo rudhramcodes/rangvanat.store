@@ -13,29 +13,18 @@ gsap.registerPlugin(ScrollTrigger)
 
 // Home page content is static by design; products and categories come from the API.
 const img = (name) => `/images/home/${name}.webp`
-
-// Campaign banners (public/images/hero/<name>-1024|1672.webp). Two layouts:
-// - Wide screens (landscape, 768px+): full-screen banner, copy stacked over the free wall on the left.
-// - Phones and portrait tablets: the image at its own 16:9 shape across the top, with the copy, button and timer
-//   placed as on wide screens but scaled down; then the page carries on, as on Amazon or Flipkart.
-// `tone` picks copy colour over the wide banner (contrast checked: cream on sarees 11:1, cream on jackets 9:1).
-// `scrim` adds a soft shade behind wide-screen copy where the wall is too light for it (cream on terracotta: 3.9:1).
-// Only one copy block shows per screen size (the other is display:none), so each slide has one visible heading.
-// `pos` keeps the models in frame on wide screens: they stand on the right of every photo, heads near the top.
 const SLIDES = [
   {
-    name: 'coords', tab: 'Co-ord sets', tone: 'light', scrim: true, pos: 'md:landscape:object-[100%_0%]',
+    // coords and sarees photos are wider than 16:9 (backdrop extended on the left), so they anchor right on phones too.
+    name: 'coords', tab: 'Co-ord sets', tone: 'light', scrim: true, pos: 'object-right md:landscape:object-[100%_0%]',
     kicker: 'Hand-painted Khadi', title: 'Signature Co-ords', text: 'Breathable, handspun and made for every day.', cta: 'Shop co-ord sets', to: '/category/co-ord-sets',
   },
   {
-    name: 'jackets', tab: 'Jackets', tone: 'light', scrim: false, pos: 'md:landscape:object-[95%_0%]',
-    // Copy block sits on the wall's left edge (its lines centred). The left model sits furthest left of the three photos, so on
-    // squarer screens the copy also moves up to the free wall.
-    left: true, align: 'squarish:justify-start! squarish:pt-12!',
+    name: 'jackets', tab: 'Jackets', tone: 'dark', scrim: false, pos: 'md:landscape:object-[95%_0%]',
     kicker: 'New season', title: 'Jackets & Dresses', text: 'Mirror work, embroidery and heritage prints.', cta: 'Shop jackets', to: '/category/jackets',
   },
   {
-    name: 'sarees', tab: 'Sarees', tone: 'light', scrim: false, pos: 'md:landscape:object-[100%_0%]',
+    name: 'sarees', tab: 'Sarees', tone: 'light', scrim: true, pos: 'object-right md:landscape:object-[100%_0%]',
     kicker: 'Handwoven Khadi', title: 'Heritage Sarees', text: 'Ramayana, Patola and Krishna, told on Khadi.', cta: 'Shop sarees', to: '/category/sarees',
   },
 ]
@@ -53,33 +42,40 @@ const VALUES = [
 const letterColor = (i) => (i < 4 ? 'text-maroon' : 'text-gold')
 
 function HeroSlider() {
-  const [i, setI] = useState(0)
+  const [{ i, from, auto }, setS] = useState({ i: 0, from: 0, auto: false })
   const ref = useRef(null)
   const touch = useRef(null)
   const n = SLIDES.length
-  const go = (k) => setI((k + n) % n)
+  const go = (k, auto = false) => setS({ i: (k + n) % n, from: i, auto })
 
-  // Swipe on touch screens: a mostly horizontal drag of 50px or more changes the slide.
-  const onTouchStart = (e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }
+  // Swipe on touch screens: the slides follow the finger (written straight to a CSS variable, no re-render),
+  // and on release a drag of 50px, or a quick flick, changes the slide; otherwise it springs back.
+  const setDrag = (dx) => {
+    const el = ref.current
+    if (dx === null) { delete el.dataset.drag; el.style.setProperty('--drag', '0px') }
+    else { el.dataset.drag = ''; el.style.setProperty('--drag', `${dx}px`) }
+  }
+  const onTouchStart = (e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, lock: null, t: e.timeStamp } }
+  const onTouchMove = (e) => {
+    const t = touch.current
+    if (!t) return
+    const dx = e.touches[0].clientX - t.x, dy = e.touches[0].clientY - t.y
+    if (t.lock === null && Math.hypot(dx, dy) > 8) t.lock = Math.abs(dx) > Math.abs(dy) // horizontal drag or page scroll
+    if (t.lock) setDrag(dx)
+  }
   const onTouchEnd = (e) => {
-    if (!touch.current) return
-    const dx = e.changedTouches[0].clientX - touch.current.x, dy = e.changedTouches[0].clientY - touch.current.y
+    const t = touch.current
+    if (!t) return
     touch.current = null
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? i + 1 : i - 1)
+    setDrag(null)
+    const dx = e.changedTouches[0].clientX - t.x
+    const v = Math.abs(dx) / Math.max(1, e.timeStamp - t.t) // finger speed, px per ms
+    if (t.lock && (Math.abs(dx) > 50 || (Math.abs(dx) > 15 && v > 0.4))) go(dx < 0 ? i + 1 : i - 1)
   }
   const onKeyDown = (e) => {
     if (e.key === 'ArrowRight') go(i + 1)
     else if (e.key === 'ArrowLeft') go(i - 1)
   }
-
-  // Copy rises in after each slide change; the image itself cross-fades in CSS.
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia(ref)
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from(`[data-slide="${i}"] [data-text]`, { y: 26, autoAlpha: 0, stagger: 0.09, duration: 1.1, ease: 'expo.out', delay: 0.15 })
-    })
-    return () => mm.revert()
-  }, [i])
 
   const dark = SLIDES[i].tone === 'dark'
 
@@ -89,12 +85,13 @@ function HeroSlider() {
     const active = k === i
     return (
       <button key={s.name} type="button" onClick={() => go(k)} aria-current={active} aria-label={`Slide ${k + 1} of ${n}: ${s.tab}`}
-        className={labelled ? 'group py-2 text-left' : 'grid h-6 w-9 place-items-center'}>
-        <span className="relative block h-[2px] w-full overflow-hidden rounded-full bg-current/25 transition-colors group-hover:bg-current/45">
+        className={labelled ? 'group py-2 text-left' : 'grid size-11 place-items-center'}>
+        {/* Phones: a 44px tap square around a thin 36px bar. */}
+        <span className={`relative block h-[2px] ${labelled ? 'w-full' : 'w-9'} overflow-hidden rounded-full bg-current/25 transition-colors group-hover:bg-current/45`}>
           {active ? (
             // The fill doubles as the autoplay timer: its animationend advances the slide. It never pauses;
             // a manual change remounts it, so the timer restarts from zero on the new slide.
-            <span key={i} onAnimationEnd={() => go(i + 1)}
+            <span key={i} onAnimationEnd={() => go(i + 1, true)}
               className="absolute inset-0 origin-left bg-current animate-[slide-progress_6.5s_linear_forwards] motion-reduce:animate-none" />
           ) : k < i && <span className="absolute inset-0 bg-current/55" />}
         </span>
@@ -107,16 +104,19 @@ function HeroSlider() {
 
   return (
     <section ref={ref} aria-roledescription="carousel" aria-label="Featured collections"
-      className="relative grid overflow-hidden md:landscape:h-[calc(100svh-var(--chrome))] md:landscape:min-h-[560px]"
-      onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onKeyDown={onKeyDown}>
-      {/* Slides share one grid cell, so the section takes the height of a slide and they cross-fade in place. */}
+      className="group/hero relative grid touch-pan-y overflow-hidden md:landscape:h-[calc(100svh-var(--chrome))] md:landscape:min-h-[560px]"
+      onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd} onTouchCancel={onTouchEnd} onKeyDown={onKeyDown}>
+      {/* Slides share one grid cell, so the section takes the height of a slide. Phones: they sit side by side
+          (-1, 0, +1 slide widths) and slide in from the swipe side, on every screen size. */}
       {SLIDES.map((s, k) => {
         const Heading = k === 0 ? 'h1' : 'h2'
         const active = k === i
         const isDark = s.tone === 'dark'
+        let off = (k - i + n) % n
+        if (off > n / 2) off -= n
         return (
-          <div key={s.name} data-slide={k} aria-hidden={!active} aria-roledescription="slide"
-            className={`relative col-start-1 row-start-1 transition-opacity duration-1000 ease-(--ease-silk) ${active ? 'z-10 opacity-100' : 'pointer-events-none opacity-0'}`}>
+          <div key={s.name} data-slide={k} aria-hidden={!active} aria-roledescription="slide" style={{ '--off': off }}
+            className={`relative col-start-1 row-start-1 will-change-[translate] translate-x-[calc(var(--off)*100%+var(--drag,0px))] transition-[translate] ease-swipe ${auto ? 'duration-1000' : 'duration-800'} group-data-drag/hero:transition-none motion-reduce:transition-none ${active ? 'z-10' : 'pointer-events-none'} ${active || k === from ? '' : 'transition-none!'}`}>
             {/* Photo: its own 16:9 shape on phones (tap to shop); fills the slide on wide screens. */}
             <Link to={s.to} tabIndex={-1} aria-hidden className="relative block aspect-video overflow-hidden bg-line/40 md:landscape:absolute md:landscape:inset-0 md:landscape:aspect-auto">
               <img src={`/images/hero/${s.name}-1672.webp`} srcSet={`/images/hero/${s.name}-1024.webp 1024w, /images/hero/${s.name}-1672.webp 1672w`}
@@ -127,21 +127,19 @@ function HeroSlider() {
             </Link>
 
             {/* Phones and portrait tablets: the same placement as wide screens, scaled down: copy on the free wall
-                in the left 45% of the banner, vertically centred, centred or left-aligned like wide screens, in the slide's tone.
+                in the left 45% of the banner, vertically and horizontally centred, in the slide's tone.
                 The subtitle returns from 640px. pointer-events-none lets taps reach the banner link; only the
                 button takes them back. */}
             <div className={`pointer-events-none absolute inset-0 grid grid-cols-[9fr_11fr] px-4 pb-6 sm:px-8 sm:pb-10 md:landscape:hidden ${isDark ? 'text-ink' : 'text-cream-soft'}`}>
-              {/* The outer column places the block (on the left wall for jackets, centred otherwise); the inner
-                  box centres its lines on each other. */}
-              <div className={`flex flex-col justify-center ${s.left ? 'items-start' : 'items-center'}`}>
+              <div className="flex flex-col items-center justify-center">
                 <div className="flex flex-col items-center text-center">
-                  <p data-text className={`text-[0.55rem] font-semibold uppercase tracking-[0.18em] sm:text-xs ${isDark ? 'text-maroon' : 'text-cream-soft/90'}`}>{s.kicker}</p>
-                  {/* On the left-wall slide the title breaks onto two lines, as on desktop, so it stops short of the models. */}
-                  <Heading data-text className={`mt-1 text-[1.4rem] leading-[1.05] sm:mt-2 sm:text-4xl ${s.left ? 'max-w-[6em]' : ''}`}>{s.title}</Heading>
-                  <p data-text className={`mt-2 hidden max-w-xs text-sm leading-relaxed sm:block ${isDark ? 'text-ink-soft' : 'text-cream-soft/90'}`}>{s.text}</p>
-                  {/* Animate a wrapper, never the Button: GSAP and the Button's own press transition both drive opacity and transform. */}
-                  <div data-text className="pointer-events-auto mt-2.5 sm:mt-5">
-                    <Button to={s.to} tabIndex={active ? 0 : -1} variant={isDark ? 'primary' : 'light'} size="sm" className="h-8! px-3! text-xs! sm:h-9! sm:px-4! sm:text-sm!">{s.cta}</Button>
+                  <p className={`text-[0.625rem] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.18em] ${isDark ? 'text-maroon' : 'text-cream-soft/90'}`}>{s.kicker}</p>
+                  {/* Titles break onto two lines, as on desktop, so they stop short of the models. */}
+                  <Heading className="mt-1 max-w-[6em] text-[1.4rem] leading-[1.05] sm:mt-2 sm:text-4xl">{s.title}</Heading>
+                  <p className={`mt-2 hidden max-w-xs text-sm leading-relaxed sm:block ${isDark ? 'text-ink-soft' : 'text-cream-soft/90'}`}>{s.text}</p>
+                  <div className="pointer-events-auto mt-2.5 sm:mt-5">
+                    {/* The after: layer grows the tap area to 44px without making the button bigger in the banner. */}
+                    <Button to={s.to} tabIndex={active ? 0 : -1} variant={isDark ? 'primary' : 'light'} size="sm" className="relative h-8! px-3! text-xs! after:absolute after:-inset-1.5 after:content-[''] sm:h-9! sm:px-4! sm:text-sm!">{s.cta}</Button>
                   </div>
                 </div>
               </div>
@@ -150,12 +148,12 @@ function HeroSlider() {
             {/* Wide screens: banner copy over the free wall. Below 1280px the group fills most of the width,
                 so the copy sits in the top-left corner; from 1280px it is centred in the left part. */}
             <div className={`container-x absolute inset-0 hidden px-24 md:landscape:grid md:landscape:grid-cols-[1fr_2fr] xl:landscape:grid-cols-[2fr_3fr] ${isDark ? 'text-ink' : 'text-cream-soft'}`}>
-              <div className={`flex flex-col pt-12 xl:justify-center xl:pt-0 ${s.left ? 'items-start' : 'items-center'} ${s.align ?? ''}`}>
+              <div className="flex flex-col items-center pt-12 xl:justify-center xl:pt-0">
                 <div className="flex flex-col items-center text-center">
-                  <p data-text className={`text-sm font-semibold uppercase tracking-[0.2em] ${isDark ? 'text-maroon' : 'text-cream-soft/90'}`}>{s.kicker}</p>
-                  <Heading data-text className="mt-3 pb-1 text-[clamp(2.25rem,4.6vw,4.75rem)] leading-[1.04]">{s.title}</Heading>
-                  <p data-text className={`mt-3 max-w-md text-lg leading-relaxed xl:max-w-sm xl:text-xl 2xl:max-w-lg ${isDark ? 'text-ink-soft' : 'text-cream-soft/90'}`}>{s.text}</p>
-                  <div data-text className="mt-8">
+                  <p className={`text-sm font-semibold uppercase tracking-[0.2em] ${isDark ? 'text-maroon' : 'text-cream-soft/90'}`}>{s.kicker}</p>
+                  <Heading className="mt-3 pb-1 text-[clamp(2.25rem,4.6vw,4.75rem)] leading-[1.04]">{s.title}</Heading>
+                  <p className={`mt-3 max-w-md text-lg leading-relaxed xl:max-w-sm xl:text-xl 2xl:max-w-lg ${isDark ? 'text-ink-soft' : 'text-cream-soft/90'}`}>{s.text}</p>
+                  <div className="mt-8">
                     <Button to={s.to} tabIndex={active ? 0 : -1} variant={isDark ? 'primary' : 'light'} size="lg" className="min-w-56 xl:min-w-64">{s.cta}</Button>
                   </div>
                 </div>
@@ -167,8 +165,8 @@ function HeroSlider() {
 
       {/* Phones and portrait tablets: thin bars along the bottom of the banner, under the copy column like on
           wide screens. Colour follows the active slide's copy. */}
-      <div className={`pointer-events-none absolute inset-x-0 bottom-1 z-20 grid grid-cols-[9fr_11fr] px-4 transition-colors duration-700 sm:bottom-3 sm:px-8 md:landscape:hidden ${dark ? 'text-ink' : 'text-cream-soft'}`}>
-        <div role="group" aria-label="Choose a slide" className={`pointer-events-auto flex gap-1.5 ${SLIDES[i].left ? 'justify-self-start' : 'justify-self-center'}`}>
+      <div className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 grid grid-cols-[9fr_11fr] px-4 transition-colors duration-700 sm:bottom-2 sm:px-8 md:landscape:hidden ${dark ? 'text-ink' : 'text-cream-soft'}`}>
+        <div role="group" aria-label="Choose a slide" className="pointer-events-auto flex justify-self-center">
           {timeline(false)}
         </div>
       </div>
@@ -177,7 +175,7 @@ function HeroSlider() {
           then labelled tabs centred under the copy column. Colour follows the active slide's copy. */}
       <div aria-hidden className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-32 bg-gradient-to-t from-ink/55 to-transparent transition-opacity duration-700 md:landscape:block ${dark ? 'opacity-0' : 'opacity-100'}`} />
       <div className={`container-x absolute inset-x-0 bottom-0 z-20 hidden px-24 pb-8 transition-colors duration-700 md:landscape:grid md:landscape:grid-cols-[1fr_2fr] xl:landscape:grid-cols-[2fr_3fr] ${dark ? 'text-ink' : 'text-cream-soft'}`}>
-        <div role="group" aria-label="Choose a slide" className={`grid w-full max-w-md grid-cols-3 gap-5 ${SLIDES[i].left ? 'justify-self-start' : 'justify-self-center'}`}>
+        <div role="group" aria-label="Choose a slide" className="grid w-full max-w-md grid-cols-3 gap-5 justify-self-center">
           {timeline(true)}
         </div>
       </div>
@@ -193,23 +191,39 @@ function HeroSlider() {
   )
 }
 
+// Left-to-right underline (same as the Header links), drawn when the parent .group is hovered or focused.
+const groupUnderline = 'relative after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:origin-right after:scale-x-0 after:bg-maroon after:transition-transform after:duration-300 after:ease-(--ease-silk) group-hover:after:origin-left group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100'
+
+// Still in the shop and menus, just not on the Home row.
+const HIDDEN_CATEGORIES = ['menswear', 'designer-fabrics']
+
 function CategoryCircles() {
   const { data, error } = useApi('/categories')
   if (error) return null
   return (
-    <section className="py-14 md:py-20">
-      <h2 className="container-x text-center text-3xl md:text-5xl">Shop by category</h2>
-      <ul className="container-x mt-10 flex snap-x scroll-px-5 gap-5 overflow-x-auto pb-4 md:gap-8 xl:justify-center">
-        {(data || Array.from({ length: 8 }, () => null)).map((c, k) => (
-          <li key={c?._id || k} className="w-24 shrink-0 snap-start md:w-32">
+    <section aria-labelledby="categories-title" className="container-x py-14 md:py-20">
+      <div className="flex items-end justify-between gap-6">
+        <h2 id="categories-title" className="text-[1.75rem] md:text-4xl">Explore our collections</h2>
+        <Link to="/shop" className="group -mb-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-maroon">
+          <span className={groupUnderline}>View all</span>
+          <span className="flex transition-transform duration-300 ease-(--ease-silk) group-hover:translate-x-1"><ArrowRight size={16} /></span>
+        </Link>
+      </div>
+      {/* 3 across on phones and tablets (two rows of 6), all six in one row from lg. */}
+      <ul className="mt-8 grid grid-cols-3 gap-x-5 gap-y-8 sm:gap-x-10 md:mt-10 lg:grid-cols-6 lg:gap-x-10 xl:gap-x-14">
+        {(data ? data.filter((c) => !HIDDEN_CATEGORIES.includes(c.slug)) : Array.from({ length: 6 }, () => null)).map((c, k) => (
+          <li key={c?._id || k}>
             {c ? (
-              <Link to={`/category/${c.slug}`} className="group block text-center">
-                <div className="aspect-square overflow-hidden rounded-full ring-1 ring-gold/70 ring-offset-4 ring-offset-cream">
-                  {c.image && <img src={c.image} alt="" loading="lazy" className="size-full object-cover object-top transition duration-500 group-hover:scale-110" />}
+              <Link to={`/category/${c.slug}`} className="group flex flex-col items-center text-center">
+                <div className="aspect-square w-full max-w-40 overflow-hidden rounded-full bg-cream">
+                  {c.image && <img src={c.image} alt="" loading="lazy" className="size-full object-cover object-top transition-transform duration-500 ease-(--ease-silk) group-hover:scale-[1.03]" />}
                 </div>
-                <p className="mt-3.5 text-sm font-medium leading-snug text-ink transition-colors group-hover:text-maroon md:text-[0.95rem]">{c.name}</p>
+                <p className="mt-3 inline-flex items-center gap-1 text-[0.8rem] font-medium leading-snug text-ink transition-colors group-hover:text-maroon sm:text-sm md:text-[0.95rem]">
+                  <span className={groupUnderline}>{c.name}</span>
+                  <span className="hidden transition-transform duration-300 ease-(--ease-silk) group-hover:translate-x-0.5 sm:flex"><ArrowRight size={14} /></span>
+                </p>
               </Link>
-            ) : <div className="aspect-square animate-pulse rounded-full bg-line/50" />}
+            ) : <div className="mx-auto aspect-square w-full max-w-40 animate-pulse rounded-full bg-line/50" />}
           </li>
         ))}
       </ul>
@@ -222,7 +236,7 @@ const CRAFT_TILES = ['row-span-2', 'col-span-2', '', '']
 
 function ShopByCraft() {
   return (
-    <section className="bg-[#efe4cf]/60 py-16 md:py-24">
+    <section className="py-16 md:py-24">
       <div className="container-x">
         <h2 className="text-center text-3xl md:text-5xl">Shop by craft</h2>
         <div className="mt-10 grid grid-flow-dense auto-rows-[220px] grid-cols-2 gap-3 md:mt-12 md:auto-rows-[300px] md:gap-5 lg:grid-cols-3">
@@ -300,7 +314,7 @@ function StoriesEdit() {
   return (
     <section className="grid lg:grid-cols-2">
       <img src={img('rvdt-01')} alt="Krishna peacock feather dupatta in royal blue and ivory Khadi" loading="lazy" className="h-[420px] w-full object-cover md:h-[520px] lg:h-full lg:min-h-[600px]" />
-      <div className="flex flex-col justify-center bg-[#f3e2d6] px-5 py-14 md:px-16 lg:py-20">
+      <div className="flex flex-col justify-center px-5 py-14 md:px-16 lg:py-20">
         <h2 className="text-4xl md:text-6xl">Devotion, woven into Khadi.</h2>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
           Krishna’s peacock feather, the Ramayana chaupais, the sacred Shankh and the Seven Chakras, each interpreted by hand.

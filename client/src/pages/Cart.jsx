@@ -20,10 +20,7 @@ export default function Cart() {
   const timer = useRef(null)
 
   useEffect(() => { document.title = 'Your bag | Rangvanat' }, [])
-  useEffect(() => {
-    document.documentElement.dataset.plain = ''
-    return () => { delete document.documentElement.dataset.plain; clearTimeout(timer.current) }
-  }, [])
+  useEffect(() => () => clearTimeout(timer.current), [])
 
   const live = (line) => data?.items.find((x) => x._id === line.product._id)
   const lines = items.map((line) => {

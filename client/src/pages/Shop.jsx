@@ -79,11 +79,6 @@ export default function Shop() {
 
   const title = category?.name ?? (slug ? 'Collection' : q ? `“${q}”` : 'Shop all')
   useEffect(() => { document.title = `${q && !slug ? `Search: ${q}` : title} | Rangvanat` }, [title, q, slug])
-  // Plain ground behind the grid: the linen texture stays on Home only (index.css, html[data-plain]).
-  useEffect(() => {
-    document.documentElement.dataset.plain = ''
-    return () => { delete document.documentElement.dataset.plain }
-  }, [])
 
   // Any filter or sort change starts again from page 1.
   const update = (fn) => setParams((p) => { const next = new URLSearchParams(p); next.delete('page'); fn(next); return next }, { replace: true, preventScrollReset: true })

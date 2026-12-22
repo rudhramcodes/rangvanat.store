@@ -19,11 +19,6 @@ export default function Product() {
   const { data: p, error } = useApi(`/products/${slug}`)
 
   useEffect(() => { if (p) document.title = `${p.name} (${p.code}) | Rangvanat` }, [p])
-  // Plain ground like the shop: the linen texture stays on Home only (index.css, html[data-plain]).
-  useEffect(() => {
-    document.documentElement.dataset.plain = ''
-    return () => { delete document.documentElement.dataset.plain }
-  }, [])
 
   if (error) {
     return (
