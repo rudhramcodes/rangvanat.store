@@ -1,8 +1,14 @@
 // Loads the booklet catalog. Safe to re-run: only inserts what is missing, never overwrites admin edits.
-import mongoose from 'mongoose'
+// Run from server/: npm run seed
 import { readFileSync, copyFileSync, mkdirSync, existsSync } from 'node:fs'
-import { Category, Product, User, slugify } from './models.js'
-import { hashPassword } from './auth.js'
+import { env } from '../src/config/env.js'
+import { connectDB, disconnectDB } from '../src/config/db.js'
+import { SEED_DIR, UPLOADS_DIR } from '../src/constants/index.js'
+import { slugify } from '../src/utils/slugify.js'
+import { Category } from '../src/modules/catalog/category.model.js'
+import { Product } from '../src/modules/catalog/product.model.js'
+import { User } from '../src/modules/auth/user.model.js'
+import { hashPassword } from '../src/modules/auth/auth.service.js'
 
 const FEATURED = ['RVC-03', 'RVJ-05', 'RVD-04', 'RVS-02', 'RVDT-05', 'RVM-02']
 const PRICE_OVERRIDES = { 'RVC-01': 7800 }
@@ -19,8 +25,8 @@ const CATEGORIES = [
   { prefix: 'RVF', name: 'Designer Fabrics', price: 5500, sizes: [] },
 ]
 
-await mongoose.connect(process.env.MONGO_URI)
-mkdirSync('uploads/products', { recursive: true })
+await connectDB()
+mkdirSync(`${UPLOADS_DIR}products`, { recursive: true })
 
 const catByPrefix = {}
 for (const [sort, c] of CATEGORIES.entries()) {
@@ -28,12 +34,12 @@ for (const [sort, c] of CATEGORIES.entries()) {
   catByPrefix[c.prefix] = { ...c, doc: await Category.findOneAndUpdate({ slug }, { $setOnInsert: { name: c.name, slug, sort, image: '' } }, { upsert: true, returnDocument: 'after' }) }
 }
 
-const products = JSON.parse(readFileSync('seed/products.json', 'utf8'))
+const products = JSON.parse(readFileSync(`${SEED_DIR}products.json`, 'utf8'))
 let added = 0
 for (const p of products) {
   const c = catByPrefix[p.code.split('-')[0]]
   const file = `${p.code.toLowerCase()}.webp`
-  if (!existsSync(`uploads/products/${file}`)) copyFileSync(`seed/images/${file}`, `uploads/products/${file}`)
+  if (!existsSync(`${UPLOADS_DIR}products/${file}`)) copyFileSync(`${SEED_DIR}images/${file}`, `${UPLOADS_DIR}products/${file}`)
   const image = `/uploads/products/${file}`
   const { upsertedCount } = await Product.updateOne({ code: p.code }, {
     $setOnInsert: { ...p, slug: slugify(`${p.code} ${p.name}`), category: c.doc._id, price: PRICE_OVERRIDES[p.code] ?? c.price, sizes: c.sizes, images: [image], featured: FEATURED.includes(p.code) },
@@ -42,11 +48,11 @@ for (const p of products) {
   if (!c.doc.image) c.doc = await Category.findByIdAndUpdate(c.doc._id, { image }, { returnDocument: 'after' })
 }
 
-const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env
+const { ADMIN_EMAIL, ADMIN_PASSWORD } = env
 if (ADMIN_EMAIL && ADMIN_PASSWORD && !(await User.exists({ email: ADMIN_EMAIL.toLowerCase() }))) {
   await User.create({ name: 'Rangvanat Admin', email: ADMIN_EMAIL, password: hashPassword(ADMIN_PASSWORD), role: 'admin' })
   console.log(`Admin created: ${ADMIN_EMAIL}`)
 }
 
 console.log(`Categories: ${await Category.countDocuments()}, products: ${await Product.countDocuments()} (${added} new)`)
-await mongoose.disconnect()
+await disconnectDB()
