@@ -6,7 +6,7 @@ import { PHONES, EMAIL, INSTAGRAM, ADDRESS, MAPS } from '../lib/site'
 
 // Dark footer: cream text (about 9:1 on ink), gold headings and icons (about 6.5:1), the reversed logo.
 const heading = 'font-sans text-xs font-semibold uppercase tracking-[0.12em] text-gold'
-const link = 'text-cream-soft/75 transition-colors hover:text-gold'
+const link = 'text-cream-soft/75 underline-offset-4 transition-colors hover:text-cream-soft hover:underline'
 
 export default function Footer() {
   const { data: categories = [] } = useApi('/categories')
