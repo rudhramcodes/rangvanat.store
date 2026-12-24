@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router'
 import { gsap } from 'gsap'
 import { Category, CloseSquare, Search as SearchIcon, User, Bag2, ChevronDown, ChevronRight, ArrowRight, Call, TickSquare } from './icons'
-import { WhatsappLogo } from '@phosphor-icons/react'
+import { Heart, WhatsappLogo } from '@phosphor-icons/react'
 import { useApi, inr } from '../lib/api'
 import { useCart } from '../lib/cart'
 import { PHONES, waLink, CRAFTS, STORIES } from '../lib/site'
@@ -80,7 +80,7 @@ function Search({ className = '', id }) {
 function Logo({ onClick }) {
   return (
     <Link to="/" onClick={onClick} aria-label="Rangvanat home" className="flex shrink-0 items-center gap-2.5 transition hover:opacity-85 active:scale-[0.98]">
-      <img src="/images/logo-only.svg" alt="" className="h-9 w-auto xl:h-10" />
+      <img src="/images/logo-only.svg" alt="" className="h-9 w-auto max-[359px]:hidden xl:h-10" />
       <img src="/images/wordmark.svg" alt="Rangvanat" className="h-4 w-auto xl:h-5" />
     </Link>
   )
@@ -355,6 +355,7 @@ export default function Header() {
   const [mega, setMega] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { data: categories = [] } = useApi('/categories')
+  const { saved } = useCart()
   const menuBtn = useRef(null)
   const shopBtn = useRef(null)
   const sentinel = useRef(null)
@@ -402,8 +403,9 @@ export default function Header() {
 
           <Search id="search-desktop" className="ml-auto hidden w-full max-w-xl md:block xl:max-w-sm" />
           <div className="-mr-2.5 ml-auto flex items-center md:ml-0">
-            {/* Below 360px the bar can't fit it; Account stays in the drawer. */}
-            <IconButton to="/account" label="Account" className="max-[360px]:hidden"><User size={24} /></IconButton>
+            {/* Phones can't fit three icons; Account stays in the drawer there. */}
+            <IconButton to="/account" label="Account" className="max-sm:hidden"><User size={24} /></IconButton>
+            <IconButton to="/shop?saved=1" label={`Saved pieces, ${saved.length}`}><Heart size={24} /><CountBadge count={saved.length} /></IconButton>
             <Bag menuOpen={mega} />
           </div>
         </div>

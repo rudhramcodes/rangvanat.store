@@ -1,16 +1,12 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, TickSquare } from '../components/icons'
+import { ArrowRight, ChevronLeft, ChevronRight } from '../components/icons'
 import { WhatsappLogo } from '@phosphor-icons/react'
 import { useApi } from '../lib/api'
-import { waLink, CRAFTS, STORIES } from '../lib/site'
+import { waLink, CRAFTS, INSTAGRAM } from '../lib/site'
 import { Button, IconButton } from '../components/ui'
 import ProductCard, { ProductCardSkeleton } from '../components/ProductCard'
 import VisitStudio from '../components/VisitStudio'
-
-gsap.registerPlugin(ScrollTrigger)
 
 // Home page content is static by design; products and categories come from the API.
 const img = (name) => `/images/home/${name}.webp`
@@ -40,7 +36,6 @@ const VALUES = [
   ['A', 'Awareness', 'Creating mindful fashion that honours artisans, preserves tradition, and protects the planet.'],
   ['T', 'Timeless', 'Fashion that transcends trends, heritage woven into contemporary elegance for generations to come.'],
 ]
-const letterColor = (i) => (i < 4 ? 'text-maroon' : 'text-gold')
 
 function HeroSlider() {
   const [{ i, from, auto }, setS] = useState({ i: 0, from: 0, auto: false })
@@ -195,6 +190,29 @@ function HeroSlider() {
 // Left-to-right underline (same as the Header links), drawn when the parent .group is hovered or focused.
 const groupUnderline = 'relative after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:origin-right after:scale-x-0 after:bg-maroon after:transition-transform after:duration-300 after:ease-(--ease-silk) group-hover:after:origin-left group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100'
 
+function ViewAll({ to, href, children }) {
+  const Tag = to ? Link : 'a'
+  return (
+    <Tag {...(to ? { to } : { href, target: '_blank', rel: 'noreferrer' })} className="group -mb-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-maroon">
+      <span className={groupUnderline}>{children}</span>
+      <span className="flex transition-transform duration-300 ease-(--ease-silk) group-hover:translate-x-1"><ArrowRight size={16} /></span>
+    </Tag>
+  )
+}
+
+// Small label, title and one link on the right: the opening line of every row below the collections.
+function SectionHead({ eyebrow, title, children }) {
+  return (
+    <div className="flex items-end justify-between gap-6">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="mt-2 text-[1.75rem] md:text-4xl">{title}</h2>
+      </div>
+      {children}
+    </div>
+  )
+}
+
 // Still in the shop and menus, just not on the Home row.
 const HIDDEN_CATEGORIES = ['menswear', 'designer-fabrics']
 // Square 320px photos made for the circles (public/images/home/cat-<slug>.webp); others use the category's own image.
@@ -208,10 +226,7 @@ function CategoryCircles() {
     <section aria-labelledby="categories-title" className="container-x py-14 md:py-20">
       <div className="flex items-end justify-between gap-6">
         <h2 id="categories-title" className="text-[1.75rem] md:text-4xl">Explore our collections</h2>
-        <Link to="/shop" className="group -mb-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-maroon">
-          <span className={groupUnderline}>View all</span>
-          <span className="flex transition-transform duration-300 ease-(--ease-silk) group-hover:translate-x-1"><ArrowRight size={16} /></span>
-        </Link>
+        <ViewAll to="/shop">View all</ViewAll>
       </div>
       {/* 3 across on phones and tablets (two rows of 6), all six in one row from lg. */}
       <ul className="mt-8 grid grid-cols-3 gap-x-5 gap-y-8 sm:gap-x-10 md:mt-10 lg:grid-cols-6 lg:gap-x-10 xl:gap-x-14">
@@ -235,202 +250,197 @@ function CategoryCircles() {
   )
 }
 
-// Bento: tall, wide, then two singles. grid-flow-dense back-fills the gaps.
-const CRAFT_TILES = ['row-span-2', 'col-span-2', '', '']
-
-function ShopByCraft() {
+function PieceRow({ items }) {
   return (
-    <section className="py-16 md:py-24">
-      <div className="container-x">
-        <h2 className="text-center text-3xl md:text-5xl">Shop by craft</h2>
-        <div className="mt-10 grid grid-flow-dense auto-rows-[220px] grid-cols-2 gap-3 md:mt-12 md:auto-rows-[300px] md:gap-5 lg:grid-cols-3">
-          {CRAFTS.map(({ label, q, img: name }, k) => (
-            <Link key={q} to={`/shop?q=${q}`} className={`group relative overflow-hidden bg-line/40 ${CRAFT_TILES[k]}`}>
-              <img src={img(name)} alt="" loading="lazy" className={`absolute inset-0 size-full object-cover transition duration-700 ease-(--ease-silk) group-hover:scale-105 ${k === 1 ? 'object-[center_45%]' : 'object-top'}`} />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-cream-soft md:p-6">
-                <h3 className="text-xl leading-tight md:text-3xl">{label}</h3>
-                <span className="mb-1.5 flex shrink-0 transition-transform group-hover:translate-x-1"><ArrowRight size={22} /></span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
+    <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-10 md:gap-x-6 lg:grid-cols-4">
+      {items ? items.map((p) => <li key={p._id}><ProductCard product={p} /></li>)
+        : Array.from({ length: 4 }, (_, k) => <li key={k}><ProductCardSkeleton /></li>)}
+    </ul>
   )
 }
 
 function Signature() {
-  const { data, error } = useApi('/products?featured=1&limit=12')
-  const track = useRef(null)
-  const scroll = (dir) => { track.current.scrollBy({ left: dir * track.current.clientWidth * 0.8, behavior: 'smooth' }) }
-  const card = 'w-[70vw] shrink-0 snap-start sm:w-[42vw] md:w-[300px]'
-  return (
-    <section className="py-20 md:py-24">
-      <div className="container-x flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <p className="eyebrow">From the lookbook</p>
-          <h2 className="mt-3 text-4xl md:text-5xl">Signature pieces</h2>
-        </div>
-        <div className="flex items-center gap-2">
-          <IconButton label="Scroll left" onClick={() => scroll(-1)} className="border border-line hover:border-maroon"><ArrowLeft size={20} /></IconButton>
-          <IconButton label="Scroll right" onClick={() => scroll(1)} className="border border-line hover:border-maroon"><ArrowRight size={20} /></IconButton>
-        </div>
-      </div>
-      {error ? <p className="container-x mt-10 text-ink-soft">These pieces couldn’t load right now. Please refresh the page.</p> : (
-        <div ref={track} className="container-x mt-10 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto pb-4 [scrollbar-width:none] md:scroll-px-10 md:gap-7">
-          {data ? data.items.map((p) => <ProductCard key={p._id} product={p} className={card} />)
-            : Array.from({ length: 4 }, (_, k) => <ProductCardSkeleton key={k} className={card} />)}
-        </div>
-      )}
-    </section>
-  )
-}
-
-function Bespoke() {
-  return (
-    <section className="pb-20 md:pb-28">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        <div>
-          <h2 className="text-4xl md:text-6xl">Made for you, by hand.</h2>
-          <p className="mt-5 max-w-lg text-lg leading-relaxed text-ink-soft">
-            Need a custom size, a coordinated look for an occasion, or a wholesale order? Share your idea and our Bardoli team will guide you on fabric, craft and fit.
-          </p>
-          <ul className="mt-7 grid gap-3 text-ink">
-            {['Bespoke and couture creations', 'Retail, wholesale and export orders', 'Hand-finished by women artisans'].map((t) => (
-              <li key={t} className="flex items-center gap-3"><span className="flex text-maroon"><TickSquare size={20} /></span>{t}</li>
-            ))}
-          </ul>
-          <Button href={waLink('Hi Rangvanat, I would like to discuss a bespoke order.')} target="_blank" rel="noreferrer" size="lg" className="mt-9">
-            <WhatsappLogo size={18} weight="fill" /> Enquire on WhatsApp
-          </Button>
-        </div>
-        <div className="grid grid-cols-2 items-start gap-4 md:gap-6">
-          <img src={img('rvj-08')} alt="Ivory mirror-work Khadi jacket" loading="lazy" className="aspect-[3/4] w-full object-cover object-top" />
-          <img src={img('rvc-06')} alt="Assamese Gamosa embroidered co-ord set" loading="lazy" className="mt-12 aspect-[3/4] w-full object-cover object-top md:mt-20" />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function StoriesEdit() {
-  return (
-    <section className="grid lg:grid-cols-2">
-      <img src={img('rvdt-01')} alt="Krishna peacock feather dupatta in royal blue and ivory Khadi" loading="lazy" className="h-[420px] w-full object-cover md:h-[520px] lg:h-full lg:min-h-[600px]" />
-      <div className="flex flex-col justify-center px-5 py-14 md:px-16 lg:py-20">
-        <h2 className="text-4xl md:text-6xl">Devotion, woven into Khadi.</h2>
-        <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
-          Krishna’s peacock feather, the Ramayana chaupais, the sacred Shankh and the Seven Chakras, each interpreted by hand.
-        </p>
-        <div className="mt-8 flex max-w-lg flex-wrap gap-3">
-          {STORIES.map(({ label, q }) => (
-            <Button key={q} to={`/shop?q=${q}`} variant="outline" size="sm">{label}</Button>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function NewIn() {
-  const { data, error } = useApi('/products?sort=new&limit=8')
+  const { data, error } = useApi('/products?featured=1&limit=4')
   if (error) return null
   return (
-    <section className="py-20 md:py-28">
-      <div className="container-x">
-        <h2 className="text-center text-4xl md:text-5xl">New in</h2>
-        <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
-          {data ? data.items.map((p) => <ProductCard key={p._id} product={p} />)
-            : Array.from({ length: 8 }, (_, k) => <ProductCardSkeleton key={k} />)}
-        </div>
-        <div className="mt-14 text-center"><Button to="/shop" variant="outline" size="lg">Shop the collection</Button></div>
-      </div>
+    <section className="container-x pb-16 md:pb-24">
+      <SectionHead eyebrow="From the lookbook" title="Signature pieces"><ViewAll to="/shop">View all</ViewAll></SectionHead>
+      <PieceRow items={data?.items} />
     </section>
   )
 }
 
+// Two photo banners. Below md the copy sits under the photo; from md it sits on the photo, over a maroon shade.
+function Banner({ src, alt, title, text, children }) {
+  return (
+    <div className="relative bg-maroon-deep text-cream-soft">
+      <img src={img(src)} alt={alt} loading="lazy" width="1440" height="810" className="aspect-video w-full object-cover object-top md:aspect-[2/1] xl:aspect-video" />
+      <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-maroon-deep/90 via-maroon-deep/75 via-42% to-transparent to-68% md:block" />
+      <div className="px-5 py-9 md:absolute md:inset-y-0 md:left-0 md:flex md:w-[45%] md:flex-col md:items-start md:justify-center md:py-0 md:pl-10 md:pr-0">
+        <h2 className="text-3xl md:text-4xl xl:text-[2.1rem]">{title}</h2>
+        <p className="mt-3 max-w-[34ch] leading-relaxed text-cream-soft/90">{text}</p>
+        <div className="mt-6">{children}</div>
+      </div>
+    </div>
+  )
+}
+
+function Banners() {
+  return (
+    <section className="container-x grid gap-3 pb-16 md:gap-5 md:pb-24 xl:grid-cols-2">
+      <Banner src="banner-stories" alt="Ivory Khadi saree with a maroon and gold border, worn in a carved stone corridor" title="Sarees that carry a story"
+        text="Patola and Ramayana motifs on authentic Khadi, for weddings, festivals and family days.">
+        <Button to="/category/sarees" variant="light">Shop sarees</Button>
+      </Banner>
+      <Banner src="banner-bespoke" alt="An artisan painting maroon flowers onto ivory Khadi" title="Made for you, by hand"
+        text="Tell us the fabric, craft and size you want. Our Bardoli team will guide you from there.">
+        <Button variant="light" href={waLink('Hi Rangvanat, I would like to discuss a bespoke order.')} target="_blank" rel="noreferrer">
+          <WhatsappLogo size={18} weight="fill" /> Enquire on WhatsApp
+        </Button>
+      </Banner>
+    </section>
+  )
+}
+
+/* Full-screen while it is on screen: scrolling lights the name letter by letter, and each letter brings its
+   meaning and photo (public/images/home/name-1..9.webp). CSS sticky holds it in place, so nothing hijacks the scroll. */
 function Values() {
   const ref = useRef(null)
   const [active, setActive] = useState(0)
-  useLayoutEffect(() => {
-    const mm = gsap.matchMedia(ref)
-    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-      ScrollTrigger.create({
-        trigger: ref.current,
-        start: 'top top',
-        end: `+=${VALUES.length * 60}%`,
-        pin: true,
-        snap: { snapTo: 1 / (VALUES.length - 1), duration: 0.4, ease: 'power2.out' },
-        onUpdate: (self) => setActive(Math.round(self.progress * (VALUES.length - 1))),
-      })
-    })
-    return () => mm.revert()
+  const [near, setNear] = useState(false) // all nine photos load two screens ahead, so none appears late
+  useEffect(() => {
+    const onScroll = () => {
+      const { top, height } = ref.current.getBoundingClientRect()
+      const stage = ref.current.firstElementChild
+      if (top < innerHeight * 3) setNear(true)
+      const p = Math.min(1, Math.max(0, (parseFloat(getComputedStyle(stage).top) - top) / (height - stage.offsetHeight)))
+      ref.current.style.setProperty('--p', p)
+      setActive(Math.min(VALUES.length - 1, Math.floor(p * VALUES.length)))
+    }
+    onScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+    addEventListener('resize', onScroll)
+    return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll) }
   }, [])
 
   return (
-    <section ref={ref} aria-labelledby="values-title" className="relative border-t border-line">
-      {/* Desktop with motion: pinned, scroll walks through the letters of the name. */}
-      <div className="hidden min-h-[100dvh] flex-col items-center justify-center py-16 text-center lg:motion-safe:flex">
-        <h2 id="values-title" className="font-display text-3xl italic text-ink-soft">What our name stands for</h2>
-        <p aria-hidden className="mt-10 flex font-display text-[clamp(5rem,10.5vw,10rem)] font-medium leading-none">
-          {VALUES.map(([l], k) => (
-            <span key={k} className={`${letterColor(k)} px-[0.04em] transition-opacity duration-500 ${k === active ? 'opacity-100' : 'opacity-20'}`}>{l}</span>
-          ))}
-        </p>
-        <div className="relative mt-14 h-36 w-full max-w-2xl">
-          {VALUES.map(([, title, text], k) => (
-            <div key={k} aria-hidden={k !== active} className={`absolute inset-0 transition duration-500 ease-(--ease-silk) ${k === active ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
-              <h3 className="text-4xl text-maroon md:text-5xl">{title}</h3>
-              <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink-soft">{text}</p>
-            </div>
-          ))}
+    // Phones and tablets put the name above the photo, clear of the floating WhatsApp button.
+    // --bar: the sticky header (the header stack minus its 36px announcement line). 45svh of scrolling per letter.
+    <section ref={ref} aria-labelledby="values-title" className="h-[505svh] bg-maroon-deep text-cream-soft [--bar:calc(var(--chrome)-36px)]">
+      <div className="container-x sticky top-(--bar) flex h-[calc(100svh-var(--bar))] flex-col gap-5 py-6 md:gap-8 lg:gap-10 lg:py-10">
+        <h2 id="values-title" className="text-center text-2xl sm:text-[1.75rem] md:text-4xl">What our name stands for</h2>
+
+        <div className="order-last grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-5 md:gap-8 lg:order-none lg:grid-cols-[5fr_7fr] lg:grid-rows-1 lg:items-center lg:gap-20">
+          <div aria-hidden className="relative order-last h-full overflow-hidden lg:order-none lg:aspect-[4/5] lg:max-w-full lg:justify-self-end">
+            {VALUES.map(([, title], k) => (
+              <img key={title} src={img(`name-${k + 1}`)} alt="" loading={near ? 'eager' : 'lazy'} width="800" height="1000"
+                className={`absolute inset-0 size-full object-cover ${{ Artisan: 'object-center', Village: 'object-bottom' }[title] ?? 'object-top'} transition-[clip-path,scale] duration-900 ease-(--ease-silk) ${k <= active ? 'scale-100 [clip-path:inset(0)]' : 'scale-110 [clip-path:inset(100%_0_0_0)]'}`} />
+            ))}
+          </div>
+          <ol className="grid">
+            {VALUES.map(([l, title, text], k) => (
+              <li key={title} className={`col-start-1 row-start-1 transition duration-600 ease-(--ease-silk) lg:self-center ${k === active ? 'delay-100' : `opacity-0 ${k < active ? '-translate-y-6' : 'translate-y-6'}`}`}>
+                <h3 className="text-4xl leading-none sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem]"><span className="text-gold">{l}</span>{title.slice(1)}</h3>
+                <p className="mt-3 max-w-[34ch] leading-relaxed text-cream-soft/85 md:text-xl md:leading-relaxed lg:mt-6">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div aria-hidden>
+          <p className="grid grid-cols-9 text-center font-display text-[min(9.5vw,15svh)] font-medium leading-none xl:text-[min(7rem,15svh)]">
+            {VALUES.map(([l, title], k) => (
+              <span key={title} className={`transition-opacity duration-500 ${k < 4 ? '' : 'text-gold'} ${k <= active ? '' : 'opacity-20'}`}>{l}</span>
+            ))}
+          </p>
+          <div className="mt-2 h-0.5 bg-cream-soft/20 lg:mt-4"><div className="h-full origin-left scale-x-(--p) bg-gold" /></div>
         </div>
       </div>
-
-      {/* Mobile and reduced motion: a plain list. */}
-      <div className="container-x py-20 lg:motion-safe:hidden">
-        <h2 className="text-4xl md:text-5xl">What our name stands for</h2>
-        <ol className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
-          {VALUES.map(([l, title, text], k) => (
-            <li key={k} data-reveal className="flex gap-5">
-              <span className={`font-display text-6xl leading-none ${letterColor(k)}`}>{l}</span>
-              <div>
-                <h3 className="text-2xl text-maroon">{title}</h3>
-                <p className="mt-2 leading-relaxed text-ink-soft">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
     </section>
+  )
+}
+
+function Seal() {
+  return (
+    <svg viewBox="0 0 200 200" role="img" aria-label="Rangvanat, handcrafted in Bardoli" className="w-40 xl:w-44">
+      <defs><path id="seal-ring" d="M100 100m0 79a79 79 0 1 1 .01 0" /></defs>
+      <g fill="none" className="stroke-gold"><circle cx="100" cy="100" r="97" /><circle cx="100" cy="100" r="68" /></g>
+      <text className="fill-maroon font-sans text-[12.5px] font-medium"><textPath href="#seal-ring" textLength="488">HANDCRAFTED IN BARDOLI  ✦  AUTHENTIC KHADI  ✦  </textPath></text>
+      <image href="/images/logo-only.svg" x="55" y="65" width="90" height="70" />
+    </svg>
   )
 }
 
 function Founder() {
   return (
-    <section className="py-20 md:py-28">
-      <div className="container-x grid items-center gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-        <div data-reveal className="relative mx-auto w-full max-w-md lg:mx-0">
-          <div aria-hidden className="absolute inset-0 translate-x-5 translate-y-5 border border-gold" />
-          <img src="/images/founder-rachana-kapadia.jpg" alt="Rachana Kapadia, founder of Rangvanat" loading="lazy" width="1023" height="1537" className="relative aspect-[4/5] w-full object-cover object-top" />
-        </div>
-        <div>
-          <p className="eyebrow">The soul behind Rangvanat</p>
-          <h2 className="mt-5 text-5xl md:text-6xl">Rachana Kapadia</h2>
-          <p className="mt-3 text-ink-soft">Designer, Founder &amp; Managing Director</p>
-          <div className="ornament my-8 max-w-[12rem]"><i /></div>
-          <p className="max-w-[60ch] leading-relaxed text-ink-soft">
-            Born in the village of Madhi near Bardoli, Rachana brings over 20 years of experience in fashion design, manufacturing, retail and exports.
-            Inspired by the legacy of Sardar Vallabhbhai Patel and Mahatma Gandhi’s vision of Khadi and Swadeshi, she founded Rangvanat to carry
-            authentic Khadi into premium fashion, working closely with women artisans.
-          </p>
-          <p className="mt-8 max-w-[34ch] font-display text-2xl italic leading-snug text-maroon md:text-3xl">
-            Her vision: to take Khadi and Indian artisanship from Bardoli to the global stage.
-          </p>
-          <Button to="/about" variant="outline" size="lg" className="mt-10">Our Story</Button>
-        </div>
+    <section className="container-x grid items-center gap-12 py-16 md:grid-cols-[1.15fr_1fr] md:gap-14 md:py-24 lg:grid-cols-[1.3fr_1fr_0.7fr] lg:gap-16">
+      <div>
+        <p className="eyebrow">The soul behind Rangvanat</p>
+        <h2 className="mt-3 text-4xl md:text-5xl">Rachana Kapadia</h2>
+        <p className="mt-2 text-ink-soft">Designer, Founder &amp; Managing Director</p>
+        <p className="mt-6 max-w-[56ch] leading-relaxed text-ink-soft">
+          Born in the village of Madhi near Bardoli, Rachana brings over 20 years of experience in fashion design, manufacturing, retail and exports.
+          Inspired by Sardar Vallabhbhai Patel’s legacy and Mahatma Gandhi’s vision of Khadi and Swadeshi, she founded Rangvanat to carry
+          authentic Khadi into premium fashion, working closely with women artisans.
+        </p>
+        <Button to="/about" size="lg" className="mt-8">Our Story</Button>
       </div>
+      <img src="/images/founder-rachana-kapadia.jpg" alt="Rachana Kapadia, founder of Rangvanat" loading="lazy" width="1023" height="1537"
+        className="mx-auto aspect-[5/6] w-full max-w-sm rounded-t-full object-cover object-[50%_35%] md:max-w-none" />
+      <div className="flex flex-col items-center gap-6 text-center md:col-span-2 md:flex-row md:justify-center md:text-left lg:col-span-1 lg:flex-col lg:text-center">
+        <Seal />
+        <p className="max-w-[16ch] font-display text-2xl italic leading-snug text-maroon">Khadi, from Bardoli to the global stage</p>
+      </div>
+    </section>
+  )
+}
+
+function ShopByCraft() {
+  return (
+    <section className="container-x pb-16 md:pb-24">
+      <SectionHead eyebrow="Paint, thread, print and mirror" title="Shop by craft"><ViewAll to="/shop">View all</ViewAll></SectionHead>
+      <div className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:gap-5 lg:grid-cols-4">
+        {CRAFTS.map(({ label, q, img: name }) => (
+          <Link key={q} to={`/shop?q=${q}`} className="group relative aspect-[3/4] overflow-hidden bg-line/40">
+            <img src={img(name)} alt="" loading="lazy" className="size-full object-cover object-top transition duration-700 ease-(--ease-silk) group-hover:scale-[1.03]" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3.5 text-cream-soft md:p-5">
+              <h3 className="text-lg leading-tight md:text-2xl">{label}</h3>
+              <span className="mb-0.5 flex shrink-0 transition-transform group-hover:translate-x-1"><ArrowRight size={20} /></span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+// Picked by hand: jackets photographed on their own that no other section on this page shows.
+const JACKET_EDIT = ['RVJ-08', 'RVJ-01', 'RVJ-03', 'RVJ-07']
+
+function JacketEdit() {
+  const { data, error } = useApi('/products?category=jackets&limit=50')
+  if (error) return null
+  return (
+    <section className="container-x pb-16 md:pb-24">
+      <SectionHead eyebrow="Layer in Khadi" title="The jacket edit"><ViewAll to="/category/jackets">View all</ViewAll></SectionHead>
+      <PieceRow items={data?.items.filter((p) => JACKET_EDIT.includes(p.code))} />
+    </section>
+  )
+}
+
+function Community() {
+  return (
+    <section className="container-x pb-16 md:pb-24">
+      <SectionHead eyebrow="Follow @rangvanat" title="Khadi, up close"><ViewAll href={INSTAGRAM}>Instagram</ViewAll></SectionHead>
+      {/* One link for all six; the heading's link is the one keyboards and screen readers use. */}
+      <a href={INSTAGRAM} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden className="mt-8 grid grid-cols-3 gap-2 md:mt-10 md:gap-4 lg:grid-cols-6">
+        {[1, 2, 3, 4, 5, 6].map((k) => (
+          <span key={k} className="aspect-square overflow-hidden bg-line/40">
+            <img src={img(`gram-${k}`)} alt="" loading="lazy" width="560" height="560" className="size-full object-cover transition duration-700 ease-(--ease-silk) hover:scale-[1.03]" />
+          </span>
+        ))}
+      </a>
     </section>
   )
 }
@@ -440,13 +450,13 @@ export default function Home() {
     <>
       <HeroSlider />
       <CategoryCircles />
-      <ShopByCraft />
       <Signature />
-      <Bespoke />
-      <StoriesEdit />
-      <NewIn />
+      <Banners />
       <Values />
       <Founder />
+      <ShopByCraft />
+      <JacketEdit />
+      <Community />
       <VisitStudio />
     </>
   )

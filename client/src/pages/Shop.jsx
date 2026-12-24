@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useApi } from '../lib/api'
+import { useCart } from '../lib/cart'
 import { CRAFTS } from '../lib/site'
 import { Button, IconButton } from '../components/ui'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, CloseSquare, Filter } from '../components/icons'
@@ -41,6 +42,7 @@ const TESTS = {
   size: (p, vs) => vs.some((s) => p.sizes?.includes(s)),
   craft: (p, vs) => vs.some((c) => CRAFT_MATCH[c]?.test(words(p))),
   stock: (p) => p.inStock !== false,
+  saved: (p, ids) => ids.has(p._id),
 }
 const isOn = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v))
 // `skip` leaves one filter out, so that filter's own options count what picking them would show.
@@ -50,12 +52,14 @@ const countBy = (items, f, key, test) => apply(items, f, key).filter(test).lengt
 export default function Shop() {
   const { slug } = useParams()
   const [params, setParams] = useSearchParams()
+  const { saved } = useCart()
   const q = params.get('q')?.trim() || ''
   const sort = SORTERS[params.get('sort')] ? params.get('sort') : 'featured'
   const f = {
     category: slug || '',
     ...Object.fromEntries(LISTS.map((k) => [k, params.get(k)?.split(',').filter(Boolean) ?? []])),
     stock: params.get('stock') === '1',
+    saved: params.get('saved') === '1' && new Set(saved),
   }
 
   const { data, error } = useApi(`/products?limit=100${q ? `&q=${encodeURIComponent(q)}` : ''}`)
@@ -63,7 +67,7 @@ export default function Shop() {
   const items = data?.items ?? []
   const results = apply(items, f).sort(SORTERS[sort])
   const category = categories.find((c) => c.slug === slug)
-  const active = LISTS.reduce((n, k) => n + f[k].length, 0) + (f.stock ? 1 : 0)
+  const active = LISTS.reduce((n, k) => n + f[k].length, 0) + (f.stock ? 1 : 0) + (f.saved ? 1 : 0)
 
   const [sidebar, setSidebar] = useState(true)
   const [drawer, setDrawer] = useState(false)
@@ -77,7 +81,7 @@ export default function Shop() {
   const end = Math.min(page * per, results.length)
   const grid = useRef(null)
 
-  const title = category?.name ?? (slug ? 'Collection' : q ? `“${q}”` : 'Shop all')
+  const title = category?.name ?? (slug ? 'Collection' : q ? `“${q}”` : f.saved ? 'Saved pieces' : 'Shop all')
   useEffect(() => { document.title = `${q && !slug ? `Search: ${q}` : title} | Rangvanat` }, [title, q, slug])
 
   // Any filter or sort change starts again from page 1.
@@ -86,8 +90,8 @@ export default function Shop() {
     const list = f[key].includes(value) ? f[key].filter((x) => x !== value) : [...f[key], value]
     if (list.length) p.set(key, list.join(',')); else p.delete(key)
   })
-  const setStock = (on) => update((p) => (on ? p.set('stock', '1') : p.delete('stock')))
-  const clearAll = () => update((p) => { LISTS.forEach((k) => p.delete(k)); p.delete('stock') })
+  const setFlag = (key, on) => update((p) => (on ? p.set(key, '1') : p.delete(key)))
+  const clearAll = () => update((p) => { LISTS.forEach((k) => p.delete(k)); p.delete('stock'); p.delete('saved') })
   const rest = new URLSearchParams(params)
   rest.delete('page')
   const keep = rest.size ? `?${rest}` : ''
@@ -102,12 +106,13 @@ export default function Shop() {
   }, [page])
 
   const catCount = (s) => countBy(items, f, 'category', (p) => !s || p.category?.slug === s)
-  const filters = { items, f, toggle, setStock }
+  const filters = { items, f, toggle, setFlag, saved }
   const chips = [
     ...f.price.map((k) => [k, BANDS.find((b) => b[0] === k)?.[1], () => toggle('price', k)]),
     ...f.size.map((s) => [s, `Size ${s}`, () => toggle('size', s)]),
     ...f.craft.map((c) => [c, CRAFTS.find((x) => x.q === c)?.label, () => toggle('craft', c)]),
-    ...(f.stock ? [['stock', 'In stock', () => setStock(false)]] : []),
+    ...(f.stock ? [['stock', 'In stock', () => setFlag('stock', false)]] : []),
+    ...(f.saved ? [['saved', 'Saved', () => setFlag('saved', false)]] : []),
   ].filter(([, label]) => label)
 
   const cols = dense ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
@@ -132,7 +137,7 @@ export default function Shop() {
               {q && !slug && <p className="eyebrow">Search results</p>}
               <h1 className="mt-2 text-[2.4rem] leading-none md:text-[3.4rem]">{title}</h1>
               <p className="mt-3 text-lg leading-relaxed text-ink-soft">
-                {ABOUT[slug] ?? (q ? 'Pieces whose name, craft or story mention your search.' : 'Authentic Khadi designer wear, hand-finished by women artisans in Bardoli.')}
+                {ABOUT[slug] ?? (q ? 'Pieces whose name, craft or story mention your search.' : f.saved ? 'The pieces you marked with a heart, kept in this browser.' : 'Authentic Khadi designer wear, hand-finished by women artisans in Bardoli.')}
               </p>
           </div>
 
@@ -206,6 +211,10 @@ export default function Shop() {
               <div className={`grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 ${cols}`}>
                 {Array.from({ length: 9 }, (_, k) => <ProductCardSkeleton key={k} />)}
               </div>
+            ) : f.saved && !saved.length ? (
+              <State title="No saved pieces yet" text="Tap the heart on any piece and it will wait for you here.">
+                <Button to="/shop">Browse all pieces</Button>
+              </State>
             ) : results.length === 0 ? (
               <State title="Nothing matches these filters" text="Try removing a filter, or browse the whole collection.">
                 {active > 0 && <Button onClick={clearAll}>Clear filters</Button>}
@@ -297,7 +306,7 @@ function CategoryChip({ to, current, label, count }) {
 
 // Site-styled select: a button that opens a listbox (WAI-ARIA select-only pattern) instead of the OS menu.
 // options: [[value, label]]. `up` opens the menu above the button (used near the page footer).
-function Select({ label, labelClass = '', options, value, onChange, width = 'min-w-44', menu = 'w-60', up = false }) {
+function Select({ label, labelClass = '', options, value, onChange, width = 'min-w-36 sm:min-w-44', menu = 'w-60', up = false }) {
   const id = useId()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
@@ -401,7 +410,7 @@ function Check({ checked, onChange, label, count }) {
   )
 }
 
-function Filters({ items, f, toggle, setStock }) {
+function Filters({ items, f, toggle, setFlag, saved }) {
   const sizes = SIZES.filter((s) => items.some((p) => p.sizes?.includes(s)))
   return (
     <div>
@@ -438,7 +447,11 @@ function Filters({ items, f, toggle, setStock }) {
       </Group>
 
       <Group title="Availability">
-        <Check label="In stock" checked={f.stock} onChange={() => setStock(!f.stock)} count={countBy(items, f, 'stock', TESTS.stock)} />
+        <Check label="In stock" checked={f.stock} onChange={() => setFlag('stock', !f.stock)} count={countBy(items, f, 'stock', TESTS.stock)} />
+      </Group>
+
+      <Group title="Saved">
+        <Check label="Pieces you hearted" checked={Boolean(f.saved)} onChange={() => setFlag('saved', !f.saved)} count={countBy(items, f, 'saved', (p) => saved.includes(p._id))} />
       </Group>
     </div>
   )

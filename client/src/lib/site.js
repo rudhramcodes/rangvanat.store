@@ -11,7 +11,7 @@ export const MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURI
 // Ways to browse besides category: used by the Shop menu and the Home page. `q` is a catalog search term.
 export const CRAFTS = [
   { label: 'Hand painted', q: 'painted', img: 'rvc-02' },
-  { label: 'Hand embroidery', q: 'embroidery', img: 'rvj-07' },
+  { label: 'Hand embroidery', q: 'embroidery', img: 'rvc-04' },
   { label: 'Heritage prints', q: 'print', img: 'rvdt-04' },
   { label: 'Mirror work', q: 'mirror', img: 'rvj-06' },
 ]

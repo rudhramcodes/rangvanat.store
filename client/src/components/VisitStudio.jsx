@@ -4,18 +4,19 @@ import { Button } from './ui'
 // Closing block on Home and Our Story.
 export default function VisitStudio() {
   return (
-    <section className="pb-20 md:pb-28">
-      <div className="container-x">
-        <div className="relative overflow-hidden bg-maroon px-6 py-16 text-center text-cream-soft md:px-16 md:py-20">
-          <img src="/images/logo-only.svg" alt="" aria-hidden className="pointer-events-none absolute -right-16 -top-10 w-[420px] opacity-[0.08] md:w-[560px]" />
-          <h2 className="relative text-4xl md:text-6xl">Visit our Bardoli studio</h2>
-          <p className="relative mx-auto mt-5 max-w-xl leading-relaxed text-cream-soft/85">{ADDRESS}</p>
-          <p className="relative mt-3 text-cream-soft/85">
-            {PHONES.map((p, k) => <span key={p}>{k > 0 && <span className="px-2 text-gold">|</span>}<a href={`tel:${p.replaceAll(' ', '')}`} className="hover:text-gold">{p}</a></span>)}
+    <section className="container-x pb-16 md:pb-24">
+      <div className="relative overflow-hidden bg-cream">
+        {/* Khadi from the studio, fading into the card. */}
+        <img src="/images/home/studio.webp" alt="" loading="lazy" width="585" height="460" className="aspect-[2/1] w-full object-cover md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:h-full md:w-1/2 md:[mask-image:linear-gradient(to_right,transparent,#000_45%)]" />
+        <div className="relative px-5 py-9 md:w-[56%] md:px-10 xl:w-1/2 md:py-16">
+          <p className="eyebrow">Retail, wholesale and export</p>
+          <h2 className="mt-2 text-4xl lg:text-5xl">Visit our Bardoli studio</h2>
+          <p className="mt-4 max-w-md leading-relaxed text-ink">{ADDRESS}</p>
+          <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-medium text-ink">
+            {PHONES.map((p) => <a key={p} href={`tel:${p.replaceAll(' ', '')}`} className="whitespace-nowrap py-1 hover:text-maroon">{p}</a>)}
+            <a href={`mailto:${EMAIL}`} className="py-1 hover:text-maroon">{EMAIL}</a>
           </p>
-          <a href={`mailto:${EMAIL}`} className="relative mt-2 inline-block text-cream-soft/85 hover:text-gold">{EMAIL}</a>
-          <p className="relative mt-8 font-display text-2xl text-gold md:text-3xl">Retail | Wholesale | Export</p>
-          <Button href={MAPS} target="_blank" rel="noreferrer" variant="gold" size="lg" className="relative mt-8">Get directions</Button>
+          <Button href={MAPS} target="_blank" rel="noreferrer" size="lg" className="mt-6">Get directions</Button>
         </div>
       </div>
     </section>

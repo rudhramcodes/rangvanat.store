@@ -1,41 +1,42 @@
 import { Link } from 'react-router'
 import { inr } from '../lib/api'
+import { useCart } from '../lib/cart'
+import { Heart } from '@phosphor-icons/react' // Iconly's heart has a shine mark inside that reads as a stray dot
+import { IconButton } from './ui'
 
 export function ProductCardSkeleton({ className = '' }) {
   return (
     <div className={className} aria-hidden>
       <div className="aspect-[3/4] animate-pulse bg-line/50" />
-      <div className="mt-3.5 h-3 w-14 animate-pulse rounded-sm bg-line/50" />
-      <div className="mt-2 h-4 w-3/4 animate-pulse rounded-sm bg-line/50" />
+      <div className="mt-3 h-4 w-3/4 animate-pulse rounded-sm bg-line/50" />
       <div className="mt-2 h-4 w-16 animate-pulse rounded-sm bg-line/50" />
     </div>
   )
 }
 
 export default function ProductCard({ product, className = '' }) {
+  const { saved, toggleSaved } = useCart()
   const soldOut = product.inStock === false
+  const isSaved = saved.includes(product._id)
   return (
-    <Link to={`/product/${product.slug}`} className={`group block transition-transform duration-500 ease-(--ease-silk) hover:-translate-y-0.5 ${className}`}>
-      <div className="relative aspect-[3/4] overflow-hidden bg-cream-soft ring-1 ring-line">
-        <img
-          src={product.images[0]}
-          alt={product.name}
-          loading="lazy"
-          className={`size-full object-cover object-[center_20%] transition duration-700 ease-(--ease-silk) group-hover:scale-[1.03] ${soldOut ? 'opacity-60' : ''}`}
-        />
-        {soldOut && <span className="absolute left-3 top-3 rounded-md bg-cream-soft/95 px-2 py-1 text-xs font-semibold text-ink">Sold out</span>}
-        {/* Sizes slide up on hover where there is a mouse; touch screens see them on the product page. */}
-        {product.sizes?.length > 0 && (
-          <p aria-hidden className="absolute inset-x-0 bottom-0 hidden translate-y-full bg-cream-soft/92 px-3 py-2.5 text-center text-xs font-medium tracking-[0.08em] text-ink backdrop-blur-sm transition-transform duration-500 ease-(--ease-silk) group-hover:translate-y-0 pointer-fine:block">
-            {product.sizes.join('  ·  ')}
-          </p>
-        )}
-      </div>
-      <div className="mt-3.5">
-        <p className="text-xs font-medium text-ink-soft">{product.code}</p>
-        <h3 className="mt-1 font-sans text-[0.95rem] font-medium leading-snug tracking-normal text-ink transition-colors group-hover:text-maroon">{product.name}</h3>
-        <p className="mt-1.5 text-[0.95rem] font-semibold text-maroon">{inr(product.price)}</p>
-      </div>
-    </Link>
+    <div className={`group relative transition-transform duration-500 ease-(--ease-silk) hover:-translate-y-0.5 ${className}`}>
+      <Link to={`/product/${product.slug}`} className="block">
+        <div className="relative aspect-[3/4] overflow-hidden bg-cream">
+          <img
+            src={product.images[0]}
+            alt=""
+            loading="lazy"
+            className={`size-full object-cover object-[center_20%] transition duration-700 ease-(--ease-silk) group-hover:scale-[1.03] ${soldOut ? 'opacity-60' : ''}`}
+          />
+          {soldOut && <span className="absolute left-3 top-3 rounded-md bg-cream-soft/95 px-2 py-1 text-xs font-semibold text-ink">Sold out</span>}
+        </div>
+        <h3 className="mt-3 font-sans text-[0.95rem] font-semibold leading-snug tracking-normal text-ink transition-colors group-hover:text-maroon">{product.name}</h3>
+        <p className="mt-0.5 text-[0.95rem] text-ink-soft">{inr(product.price)}</p>
+      </Link>
+      {/* 44px tap area around a small circle, which keeps the heart visible on dark photos. */}
+      <IconButton label={`Save ${product.name}`} aria-pressed={isSaved} onClick={() => toggleSaved(product._id)} className="absolute! right-0.5 top-0.5 hover:bg-transparent!">
+        <span className={`grid size-8 place-items-center rounded-full bg-cream-soft/85 ${isSaved ? 'text-maroon' : ''}`}><Heart size={18} weight={isSaved ? 'fill' : 'regular'} /></span>
+      </IconButton>
+    </div>
   )
 }
