@@ -163,7 +163,7 @@ function Gallery({ photo, images, alt }) {
         <img ref={photo} src={images[index]} alt={alt} width="600" height="800" fetchPriority="high" className="aspect-[3/4] w-full object-cover object-top" />
       </div>
       {images.length > 1 && (
-        <div className="flex gap-3 md:flex-col" role="group" aria-label="Product photos">
+        <div className="flex flex-wrap gap-3 md:flex-col" role="group" aria-label="Product photos">
           {images.map((src, k) => (
             <button key={src} type="button" onClick={() => setIndex(k)} aria-label={`Photo ${k + 1}`} aria-pressed={k === index}
               className={`w-16 shrink-0 overflow-hidden ring-1 transition md:w-20 ${k === index ? 'ring-maroon' : 'ring-line opacity-70 hover:opacity-100'}`}>
