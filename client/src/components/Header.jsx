@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router'
-import { Category, CloseSquare, Search as SearchIcon, User, Bag2, ChevronDown, ChevronRight, ArrowRight, Call } from './icons'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router'
+import { gsap } from 'gsap'
+import { Category, CloseSquare, Search as SearchIcon, User, Bag2, ChevronDown, ChevronRight, ArrowRight, Call, TickSquare } from './icons'
 import { WhatsappLogo } from '@phosphor-icons/react'
-import { useApi } from '../lib/api'
+import { useApi, inr } from '../lib/api'
 import { useCart } from '../lib/cart'
 import { PHONES, waLink, CRAFTS, STORIES } from '../lib/site'
 import { Button, IconButton, CountBadge, Input } from './ui'
 
-// z-index scale: mega-menu scrim 30, header and floating button 40, drawer 50.
+// z-index scale: mega-menu scrim 30, header and floating button 40, photo flying to the bag 45, drawer 50.
 const MESSAGES = [
   'Authentic Khadi, handcrafted by women artisans in Bardoli',
   'Bespoke creations, retail, wholesale and export',
@@ -217,12 +218,143 @@ function Drawer({ open, onClose, categories }) {
   )
 }
 
+/* Sends a copy of the product photo from its place on the page into the bag icon, then calls onLand.
+   When the photo is scrolled out of view (phones), a small copy leaves from the button instead. */
+function flyToBag({ photo, button }, bag, onLand) {
+  const tl = gsap.timeline()
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return tl.call(onLand, null, 0.01)
+
+  const end = bag.getBoundingClientRect()
+  const headerBottom = bag.closest('header').getBoundingClientRect().bottom
+  let from = photo.getBoundingClientRect()
+  let covered = Math.max(0, headerBottom - from.top) // part of the photo already under the sticky header
+  if (Math.min(from.bottom, innerHeight) - Math.max(from.top, headerBottom) < from.height * 0.35) {
+    const b = button.getBoundingClientRect()
+    from = new DOMRect(b.x + b.width / 2 - 42, b.y + b.height / 2 - 56, 84, 112)
+    covered = 0
+  }
+
+  // Wide screens: one copy lifts and tilts, then glides over. Phones: a quick hop with two faint copies trailing.
+  const wide = matchMedia('(min-width: 1024px)').matches
+  const copies = (wide ? [1] : [1, 0.3, 0.15]).map((opacity) => {
+    const img = photo.cloneNode()
+    img.alt = ''
+    img.setAttribute('aria-hidden', 'true')
+    img.className = 'pointer-events-none fixed left-0 top-0 z-45 max-w-none object-cover object-top will-change-transform'
+    gsap.set(img, { x: from.x, y: from.y, width: from.width, height: from.height, opacity })
+    return img
+  })
+  document.body.append(...copies.toReversed())
+  const cleanUp = () => { copies.forEach((c) => c.remove()); gsap.set(photo, { clearProps: 'opacity' }) }
+  tl.eventCallback('onInterrupt', cleanUp)
+
+  const x = end.x + end.width / 2 - from.width / 2
+  const y = end.y + end.height / 2 - from.height / 2
+  const scale = 30 / from.width
+  const land = wide ? 1.7 : 0.75
+  if (wide) {
+    const glide = gsap.parseEase('sine.inOut')
+    // Negative insets leave room for the shadow; the top one starts at the header's edge.
+    tl.fromTo(copies, { clipPath: `inset(${covered}px -120px -120px -120px)` }, { clipPath: 'inset(-120px -120px -120px -120px)', duration: 0.5, ease: 'sine.inOut' }, 0)
+      .to(copies, { scale: 0.62, rotate: -8, borderRadius: 20, boxShadow: '0 50px 90px -30px rgba(95,28,0,0.55)', duration: 0.55, ease: 'power2.inOut' }, 0)
+      .to(copies, { x, duration: 1.2, ease: glide }, 0.5)
+      // y runs a little ahead of x, which bends the straight line into an upward curve.
+      .to(copies, { y, duration: 1.2, ease: (p) => glide(p) * (1.6 - 0.6 * glide(p)) }, 0.5)
+      .to(copies, { scale, rotate: 6, duration: 1.15, ease: 'sine.inOut' }, 0.55)
+      .to(copies, { opacity: 0, duration: 0.12 }, 1.62)
+    // The photo on the page dims while its copy lifts off, then fades back in.
+    tl.to(photo, { opacity: 0.25, duration: 0.3 }, 0).to(photo, { opacity: 1, duration: 0.7, ease: 'sine.inOut' }, 0.75)
+  } else {
+    const each = 0.045
+    // x starts slower than y, so the path lifts first and then curves across to the bag.
+    tl.fromTo(copies, { clipPath: `inset(${covered}px 0px 0px 0px round 0px)` },
+      { clipPath: `inset(0px 0px 0px 0px round ${from.width * 0.12}px)`, duration: 0.25, ease: 'power1.out', stagger: each }, 0)
+      .to(copies, { scale, duration: 0.65, ease: 'power2.inOut', stagger: each }, 0)
+      .to(copies, { x, duration: 0.75, ease: 'power1.in', stagger: each }, 0)
+      .to(copies, { y, duration: 0.75, ease: 'power1.inOut', stagger: each }, 0)
+      .to(copies, { opacity: 0, duration: 0.08, stagger: each }, 0.71)
+  }
+  tl.call(onLand, null, land)
+    .fromTo(bag.querySelector('[data-bag-icon]'), { rotate: -14, scale: 1.12 }, { rotate: 0, scale: 1, duration: 0.8, ease: 'elastic.out(1, 0.4)', immediateRender: false }, land)
+    .fromTo(bag.querySelector('[data-bag-ring]'), { scale: 0.7, opacity: 0.8 }, { scale: 1.5, opacity: 0, duration: 0.6, ease: 'power2.out', immediateRender: false }, land)
+    .call(cleanUp, null, land + 0.2)
+  return tl
+}
+
+/* Bag icon with its count. After "Add to bag" the photo flies in, then a small preview opens under the icon. */
+function Bag({ menuOpen }) {
+  const { count, subtotal, justAdded } = useCart()
+  const { pathname } = useLocation()
+  const [landed, setLanded] = useState(null) // the justAdded whose photo has arrived
+  const [closed, setClosed] = useState(null) // the justAdded whose preview was dismissed
+  const [held, setHeld] = useState(false) // pointer or focus is on the preview, so it stays open
+  const icon = useRef(null)
+  const card = useRef(null)
+
+  useEffect(() => {
+    if (!justAdded) return
+    const tl = flyToBag(justAdded, icon.current, () => setLanded(justAdded))
+    return () => tl.kill()
+  }, [justAdded])
+
+  const flying = justAdded !== landed
+  const line = justAdded?.line
+  const open = Boolean(line) && !flying && closed !== justAdded && !menuOpen && pathname === `/product/${line.product.slug}`
+
+  const close = useCallback(() => {
+    if (card.current.contains(document.activeElement)) justAdded.button.focus({ preventScroll: true })
+    setHeld(false)
+    setClosed(justAdded)
+  }, [justAdded])
+  useEscape(open, close)
+  useEffect(() => {
+    if (!open || held) return
+    const t = setTimeout(close, 6000)
+    return () => clearTimeout(t)
+  }, [open, held, close])
+
+  return (
+    <div className="relative">
+      <IconButton ref={icon} to="/cart" label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}>
+        <span data-bag-ring aria-hidden className="pointer-events-none absolute inset-0 rounded-md border-2 border-gold opacity-0" />
+        <span data-bag-icon className="flex"><Bag2 size={24} /></span>
+        <CountBadge count={flying ? justAdded.before : count} />
+      </IconButton>
+
+      {line && (
+        <div ref={card} role="group" aria-label="Added to your bag" inert={!open}
+          onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}
+          className={`absolute right-2.5 top-full z-10 mt-1 w-[min(22rem,calc(100vw-2.5rem))] origin-top-right rounded-md border border-line bg-cream-soft p-4 shadow-[0_30px_60px_-30px_rgba(95,28,0,0.55)] transition-[opacity,transform,visibility] duration-300 ease-(--ease-silk) ${open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-1.5 scale-[0.97] opacity-0'}`}>
+          <div className="flex items-center justify-between">
+            <p className="flex items-center gap-2 text-sm font-semibold text-maroon"><TickSquare size={20} /> Added to your bag</p>
+            <IconButton label="Close" onClick={close} className="-mr-2.5 -mt-2.5 -mb-2"><CloseSquare size={20} /></IconButton>
+          </div>
+          <div className="mt-3 flex gap-4">
+            <img src={line.product.image} alt="" className="aspect-[3/4] w-18 shrink-0 self-start bg-line/40 object-cover object-top" />
+            <div className="min-w-0 flex-1">
+              <p className="font-display text-lg leading-tight text-ink">{line.product.name}</p>
+              <p className="mt-1.5 text-sm text-ink-soft">{line.size ? `Size ${line.size}` : 'One size'}, qty {line.qty}</p>
+              <p className="mt-1.5 font-semibold tabular-nums text-ink">{inr(line.product.price * line.qty)}</p>
+            </div>
+          </div>
+          <p className="mt-4 flex justify-between border-t border-line pt-3 text-sm text-ink-soft">
+            Subtotal ({count} {count === 1 ? 'item' : 'items'}) <span className="font-semibold tabular-nums text-ink">{inr(subtotal)}</span>
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Button variant="outline" onClick={close} className="px-2!">Keep shopping</Button>
+            <Button to="/cart" className="px-2!">View bag</Button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [mega, setMega] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { data: categories = [] } = useApi('/categories')
-  const { count } = useCart()
   const menuBtn = useRef(null)
   const shopBtn = useRef(null)
   const sentinel = useRef(null)
@@ -272,10 +404,7 @@ export default function Header() {
           <div className="-mr-2.5 ml-auto flex items-center md:ml-0">
             {/* Below 360px the bar can't fit it; Account stays in the drawer. */}
             <IconButton to="/account" label="Account" className="max-[360px]:hidden"><User size={24} /></IconButton>
-            <IconButton to="/cart" label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}>
-              <Bag2 size={24} />
-              <CountBadge count={count} />
-            </IconButton>
+            <Bag menuOpen={mega} />
           </div>
         </div>
 

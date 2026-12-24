@@ -10,6 +10,8 @@ export function CartProvider({ children }) {
     try { return JSON.parse(localStorage.getItem(KEY)) || [] } catch { return [] }
   })
   useEffect(() => { localStorage.setItem(KEY, JSON.stringify(items)) }, [items])
+  // The piece just added, for the header to animate: { line, before (count until it lands), photo, button }.
+  const [justAdded, setJustAdded] = useState(null)
 
   const add = (line) => setItems((xs) => xs.some((x) => same(x, line))
     ? xs.map((x) => same(x, line) ? { ...x, qty: Math.min(x.qty + line.qty, 10) } : x)
@@ -20,7 +22,7 @@ export function CartProvider({ children }) {
 
   const count = items.reduce((n, x) => n + x.qty, 0)
   const subtotal = items.reduce((n, x) => n + x.qty * x.product.price, 0)
-  return <CartContext value={{ items, add, setQty, remove, clear, count, subtotal }}>{children}</CartContext>
+  return <CartContext value={{ items, add, setQty, remove, clear, count, subtotal, justAdded, setJustAdded }}>{children}</CartContext>
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

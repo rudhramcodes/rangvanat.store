@@ -7,7 +7,7 @@
    Type: Newsreader (headings, optical sizes keep it crisp from 20px to 80px) + DM Sans (everything you read or tap).
    Shape: controls are built from components/ui.jsx. Buttons, icon buttons and menu rows are rounded-md; text
    inputs (search) are softer at rounded-xl. Circles only for: the cart count, the floating WhatsApp action, the
-   hero slide arrows and the Home category avatars. Product and editorial photos stay square-cornered.
+   hero slide arrows, the Home category avatars and the soft blobs behind the Our Story craft icons. Product and editorial photos stay square-cornered.
    Icons: Iconly free set (react-iconly), Curved style; brand logos (WhatsApp, Instagram) are Phosphor marks. */
 
 @theme {
@@ -63,9 +63,12 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     [data-reveal] { animation: reveal linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }
+    /* Words of a statement go from faint to full, line by line, as it scrolls up. */
+    [data-ink] span { display: inline-block; white-space: pre; animation: ink linear both; animation-timeline: view(); animation-range: cover 6% cover 30%; }
   }
 }
 
+@keyframes ink { from { opacity: .28; } }
 @keyframes badge-pop { 0% { scale: .4; } 60% { scale: 1.25; } 100% { scale: 1; } }
 @keyframes slide-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes marquee { to { translate: -50% 0; } }

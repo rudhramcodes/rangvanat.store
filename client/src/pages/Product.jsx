@@ -59,7 +59,8 @@ export default function Product() {
 
 /* Top of the page: photos on the left; name, price, size, stock, add to bag and share on the right. */
 function Summary({ p }) {
-  const { add } = useCart()
+  const { add, count, setJustAdded } = useCart()
+  const photo = useRef(null)
   const [size, setSize] = useState(p.sizes.length === 1 ? p.sizes[0] : '')
   const [qty, setQty] = useState(1)
   const [missing, setMissing] = useState(false)
@@ -71,9 +72,11 @@ function Summary({ p }) {
   const soldOut = p.inStock === false
   const enquire = waLink(`Hi Rangvanat, I'm interested in ${p.name} (${p.code})${size ? `, size ${size}` : ''}.`)
 
-  const addToBag = () => {
+  const addToBag = (e) => {
     if (needsSize && !size) { setMissing(true); return }
-    add({ product: { _id: p._id, slug: p.slug, code: p.code, name: p.name, price: p.price, image: p.images[0] }, size, qty })
+    const line = { product: { _id: p._id, slug: p.slug, code: p.code, name: p.name, price: p.price, image: p.images[0] }, size, qty }
+    add(line)
+    setJustAdded({ line, before: count, photo: photo.current, button: e.currentTarget })
     setAdded(true)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setAdded(false), 2600)
@@ -81,7 +84,7 @@ function Summary({ p }) {
 
   return (
     <section className="container-x grid gap-10 pb-16 pt-6 md:pt-8 lg:grid-cols-[minmax(0,520px)_1fr] lg:gap-14 xl:gap-20">
-      <Gallery images={p.images} alt={`${p.name}, ${p.type}`} />
+      <Gallery photo={photo} images={p.images} alt={`${p.name}, ${p.type}`} />
 
       <div className="lg:pt-2">
         <p className={eyebrow}>{p.category.name}</p>
@@ -152,12 +155,12 @@ function Summary({ p }) {
 }
 
 // Main photo, with the thumbnail column to its right once a piece has more than one photo.
-function Gallery({ images, alt }) {
+function Gallery({ photo, images, alt }) {
   const [index, setIndex] = useState(0)
   return (
     <div className="flex flex-col gap-3 md:flex-row md:items-start">
       <div className="flex-1 overflow-hidden bg-cream-soft ring-1 ring-line">
-        <img src={images[index]} alt={alt} width="600" height="800" fetchPriority="high" className="aspect-[3/4] w-full object-cover object-top" />
+        <img ref={photo} src={images[index]} alt={alt} width="600" height="800" fetchPriority="high" className="aspect-[3/4] w-full object-cover object-top" />
       </div>
       {images.length > 1 && (
         <div className="flex gap-3 md:flex-col" role="group" aria-label="Product photos">
@@ -239,7 +242,7 @@ function Tabs({ tabs }) {
     refs.current[id]?.focus()
   }
   return (
-    <div>
+    <div className="min-w-0">
       <div role="tablist" aria-label="Product information" onKeyDown={onKey} className="flex gap-5 overflow-x-auto border-b border-line [scrollbar-width:none] sm:gap-8">
         {tabs.map(([id, label]) => (
           <button key={id} ref={(el) => { refs.current[id] = el }} type="button" role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`}
