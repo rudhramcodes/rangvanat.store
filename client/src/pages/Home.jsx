@@ -200,14 +200,11 @@ function ViewAll({ to, href, children }) {
   )
 }
 
-// Small label, title and one link on the right: the opening line of every row below the collections.
-function SectionHead({ eyebrow, title, children }) {
+// Title and one link on the right: the opening line of every row below the collections.
+function SectionHead({ title, children }) {
   return (
     <div className="flex items-end justify-between gap-6">
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="mt-2 text-[1.75rem] md:text-4xl">{title}</h2>
-      </div>
+      <h2 className="text-[1.75rem] max-[374px]:text-[6.7vw] md:text-4xl">{title}</h2>
       {children}
     </div>
   )
@@ -225,7 +222,7 @@ function CategoryCircles() {
   return (
     <section aria-labelledby="categories-title" className="container-x py-14 md:py-20">
       <div className="flex items-end justify-between gap-6">
-        <h2 id="categories-title" className="text-[1.75rem] md:text-4xl">Explore our collections</h2>
+        <h2 id="categories-title" className="text-[1.75rem] max-[374px]:text-[6.7vw] md:text-4xl">Explore <span className="max-sm:hidden">our </span>collections</h2>
         <ViewAll to="/shop">View all</ViewAll>
       </div>
       {/* 3 across on phones and tablets (two rows of 6), all six in one row from lg. */}
@@ -264,20 +261,20 @@ function Signature() {
   if (error) return null
   return (
     <section className="container-x pb-16 md:pb-24">
-      <SectionHead eyebrow="From the lookbook" title="Signature pieces"><ViewAll to="/shop">View all</ViewAll></SectionHead>
+      <SectionHead title="Signature pieces"><ViewAll to="/shop">View all</ViewAll></SectionHead>
       <PieceRow items={data?.items} />
     </section>
   )
 }
 
-// Two photo banners. Below md the copy sits under the photo; from md it sits on the photo, over a maroon shade.
+// Two photo banners. Below md a tall photo fades into the maroon and the copy rises into the fade; from md the copy sits on the photo, over a maroon shade.
 function Banner({ src, alt, title, text, children }) {
   return (
     <div className="relative bg-maroon-deep text-cream-soft">
-      <img src={img(src)} alt={alt} loading="lazy" width="1440" height="810" className="aspect-video w-full object-cover object-top md:aspect-[2/1] xl:aspect-video" />
+      <img src={img(src)} alt={alt} loading="lazy" width="1440" height="810" className="aspect-[4/5] w-full object-cover object-[92%_0] max-md:[mask-image:linear-gradient(to_top,transparent,#000_32%)] sm:aspect-[3/2] md:aspect-[2/1] md:object-top xl:aspect-video" />
       <div aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-maroon-deep/90 via-maroon-deep/75 via-42% to-transparent to-68% md:block" />
-      <div className="px-5 py-9 md:absolute md:inset-y-0 md:left-0 md:flex md:w-[45%] md:flex-col md:items-start md:justify-center md:py-0 md:pl-10 md:pr-0">
-        <h2 className="text-3xl md:text-4xl xl:text-[2.1rem]">{title}</h2>
+      <div className="relative -mt-12 px-5 pb-8 md:absolute md:inset-y-0 md:left-0 md:mt-0 md:flex md:w-[45%] md:flex-col md:items-start md:justify-center md:pb-0 md:pl-10 md:pr-0">
+        <h2 className="text-4xl xl:text-[2.1rem]">{title}</h2>
         <p className="mt-3 max-w-[34ch] leading-relaxed text-cream-soft/90">{text}</p>
         <div className="mt-6">{children}</div>
       </div>
@@ -324,37 +321,37 @@ function Values() {
   }, [])
 
   return (
-    // Phones and tablets put the name above the photo, clear of the floating WhatsApp button.
+    // Photo, name, then meaning; from lg the photo takes the full height on the left and the rest stacks beside it.
+    // Every order keeps the copy clear of the floating WhatsApp button. Type also scales with height, for short laptops.
     // --bar: the sticky header (the header stack minus its 36px announcement line). 45svh of scrolling per letter.
     <section ref={ref} aria-labelledby="values-title" className="h-[505svh] bg-maroon-deep text-cream-soft [--bar:calc(var(--chrome)-36px)]">
-      <div className="container-x sticky top-(--bar) flex h-[calc(100svh-var(--bar))] flex-col gap-5 py-6 md:gap-8 lg:gap-10 lg:py-10">
-        <h2 id="values-title" className="text-center text-2xl sm:text-[1.75rem] md:text-4xl">What our name stands for</h2>
+      <div className="container-x sticky top-(--bar) flex h-[calc(100svh-var(--bar))] flex-col gap-5 py-6 md:gap-8 lg:grid lg:grid-cols-[5fr_6fr] lg:grid-rows-[auto_auto_minmax(0,1fr)] lg:gap-x-16 lg:gap-y-[min(2rem,3svh)] lg:py-[min(4.5rem,8svh)] xl:gap-x-20">
+        <h2 id="values-title" className="text-center text-2xl sm:text-[1.75rem] md:text-4xl lg:col-start-2 lg:text-left lg:text-3xl">What our name stands for</h2>
 
-        <div className="order-last grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-5 md:gap-8 lg:order-none lg:grid-cols-[5fr_7fr] lg:grid-rows-1 lg:items-center lg:gap-20">
-          <div aria-hidden className="relative order-last h-full overflow-hidden lg:order-none lg:aspect-[4/5] lg:max-w-full lg:justify-self-end">
-            {VALUES.map(([, title], k) => (
-              <img key={title} src={img(`name-${k + 1}`)} alt="" loading={near ? 'eager' : 'lazy'} width="800" height="1000"
-                className={`absolute inset-0 size-full object-cover ${{ Artisan: 'object-center', Village: 'object-bottom' }[title] ?? 'object-top'} transition-[clip-path,scale] duration-900 ease-(--ease-silk) ${k <= active ? 'scale-100 [clip-path:inset(0)]' : 'scale-110 [clip-path:inset(100%_0_0_0)]'}`} />
-            ))}
-          </div>
-          <ol className="grid">
-            {VALUES.map(([l, title, text], k) => (
-              <li key={title} className={`col-start-1 row-start-1 transition duration-600 ease-(--ease-silk) lg:self-center ${k === active ? 'delay-100' : `opacity-0 ${k < active ? '-translate-y-6' : 'translate-y-6'}`}`}>
-                <h3 className="text-4xl leading-none sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem]"><span className="text-gold">{l}</span>{title.slice(1)}</h3>
-                <p className="mt-3 max-w-[34ch] leading-relaxed text-cream-soft/85 md:text-xl md:leading-relaxed lg:mt-6">{text}</p>
-              </li>
-            ))}
-          </ol>
+        <div aria-hidden className="relative min-h-0 flex-1 overflow-hidden lg:col-start-1 lg:row-span-3 lg:row-start-1">
+          {VALUES.map(([, title], k) => (
+            <img key={title} src={img(`name-${k + 1}`)} alt="" loading={near ? 'eager' : 'lazy'} width="800" height="1000"
+              className={`absolute inset-0 size-full object-cover ${{ Artisan: 'object-center', Village: 'object-bottom' }[title] ?? 'object-top'} transition-[clip-path,scale] duration-900 ease-(--ease-silk) ${k <= active ? 'scale-100 [clip-path:inset(0)]' : 'scale-110 [clip-path:inset(100%_0_0_0)]'}`} />
+          ))}
         </div>
 
-        <div aria-hidden>
-          <p className="grid grid-cols-9 text-center font-display text-[min(9.5vw,15svh)] font-medium leading-none xl:text-[min(7rem,15svh)]">
+        <div aria-hidden className="lg:col-start-2">
+          <p className="grid grid-cols-9 text-center font-display text-[min(9.5vw,15svh)] font-medium leading-none lg:flex lg:justify-between lg:text-[min(4.9vw,4.5rem)]">
             {VALUES.map(([l, title], k) => (
               <span key={title} className={`transition-opacity duration-500 ${k < 4 ? '' : 'text-gold'} ${k <= active ? '' : 'opacity-20'}`}>{l}</span>
             ))}
           </p>
-          <div className="mt-2 h-0.5 bg-cream-soft/20 lg:mt-4"><div className="h-full origin-left scale-x-(--p) bg-gold" /></div>
+          <div className="mt-2 h-0.5 bg-cream-soft/20 lg:mt-3"><div className="h-full origin-left scale-x-(--p) bg-gold" /></div>
         </div>
+
+        <ol className="grid lg:col-start-2">
+          {VALUES.map(([l, title, text], k) => (
+            <li key={title} className={`col-start-1 row-start-1 transition duration-600 ease-(--ease-silk) lg:self-center ${k === active ? 'delay-100' : `opacity-0 ${k < active ? '-translate-y-6' : 'translate-y-6'}`}`}>
+              <h3 className="text-[min(2.25rem,9.5vw)] leading-none sm:text-5xl md:text-6xl lg:text-[min(4.5rem,10svh)] xl:text-[min(5.5rem,12svh)]"><span className="text-gold">{l}</span>{title.slice(1)}</h3>
+              <p className="mt-3 max-w-[34ch] leading-relaxed text-cream-soft/85 max-sm:pr-16 md:text-xl md:leading-relaxed lg:mt-[min(1.5rem,3svh)]">{text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
@@ -373,7 +370,7 @@ function Seal() {
 
 function Founder() {
   return (
-    <section className="container-x grid items-center gap-12 py-16 md:grid-cols-[1.15fr_1fr] md:gap-14 md:py-24 lg:grid-cols-[1.3fr_1fr_0.7fr] lg:gap-16">
+    <section className="container-x grid items-center gap-8 py-16 md:grid-cols-[1.15fr_1fr] md:gap-14 md:py-24 lg:grid-cols-[1.3fr_1fr_0.7fr] lg:gap-16">
       <div>
         <p className="eyebrow">The soul behind Rangvanat</p>
         <h2 className="mt-3 text-4xl md:text-5xl">Rachana Kapadia</h2>
@@ -383,11 +380,11 @@ function Founder() {
           Inspired by Sardar Vallabhbhai Patel’s legacy and Mahatma Gandhi’s vision of Khadi and Swadeshi, she founded Rangvanat to carry
           authentic Khadi into premium fashion, working closely with women artisans.
         </p>
-        <Button to="/about" size="lg" className="mt-8">Our Story</Button>
+        <Button to="/about" size="lg" className="mt-8 max-md:w-full">Our Story</Button>
       </div>
       <img src="/images/founder-rachana-kapadia.jpg" alt="Rachana Kapadia, founder of Rangvanat" loading="lazy" width="1023" height="1537"
-        className="mx-auto aspect-[5/6] w-full max-w-sm rounded-t-full object-cover object-[50%_35%] md:max-w-none" />
-      <div className="flex flex-col items-center gap-6 text-center md:col-span-2 md:flex-row md:justify-center md:text-left lg:col-span-1 lg:flex-col lg:text-center">
+        className="mx-auto aspect-[5/6] w-full max-w-sm rounded-t-full object-cover object-[50%_35%] max-md:-order-1 md:max-w-none" />
+      <div className="hidden items-center gap-6 md:col-span-2 md:flex md:justify-center md:text-left lg:col-span-1 lg:flex-col lg:text-center">
         <Seal />
         <p className="max-w-[16ch] font-display text-2xl italic leading-snug text-maroon">Khadi, from Bardoli to the global stage</p>
       </div>
@@ -398,7 +395,7 @@ function Founder() {
 function ShopByCraft() {
   return (
     <section className="container-x pb-16 md:pb-24">
-      <SectionHead eyebrow="Paint, thread, print and mirror" title="Shop by craft"><ViewAll to="/shop">View all</ViewAll></SectionHead>
+      <SectionHead title="Shop by craft"><ViewAll to="/shop">View all</ViewAll></SectionHead>
       <div className="mt-8 grid grid-cols-2 gap-3 md:mt-10 md:gap-5 lg:grid-cols-4">
         {CRAFTS.map(({ label, q, img: name }) => (
           <Link key={q} to={`/shop?q=${q}`} className="group relative aspect-[3/4] overflow-hidden bg-line/40">
@@ -423,7 +420,7 @@ function JacketEdit() {
   if (error) return null
   return (
     <section className="container-x pb-16 md:pb-24">
-      <SectionHead eyebrow="Layer in Khadi" title="The jacket edit"><ViewAll to="/category/jackets">View all</ViewAll></SectionHead>
+      <SectionHead title="The jacket edit"><ViewAll to="/category/jackets">View all</ViewAll></SectionHead>
       <PieceRow items={data?.items.filter((p) => JACKET_EDIT.includes(p.code))} />
     </section>
   )
@@ -432,7 +429,7 @@ function JacketEdit() {
 function Community() {
   return (
     <section className="container-x pb-16 md:pb-24">
-      <SectionHead eyebrow="Follow @rangvanat" title="Khadi, up close"><ViewAll href={INSTAGRAM}>Instagram</ViewAll></SectionHead>
+      <SectionHead title="Khadi, up close"><ViewAll href={INSTAGRAM}>Instagram</ViewAll></SectionHead>
       {/* One link for all six; the heading's link is the one keyboards and screen readers use. */}
       <a href={INSTAGRAM} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden className="mt-8 grid grid-cols-3 gap-2 md:mt-10 md:gap-4 lg:grid-cols-6">
         {[1, 2, 3, 4, 5, 6].map((k) => (

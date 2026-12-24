@@ -12,8 +12,8 @@ export default function Footer() {
   const { data: categories = [] } = useApi('/categories')
   return (
     <footer className="bg-ink">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
-        <div>
+      <div className="container-x grid grid-cols-[1fr_auto] gap-x-6 gap-y-12 py-16 sm:grid-cols-2 md:gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
+        <div className="max-md:col-span-2 max-md:flex max-md:flex-col max-md:items-center max-md:text-center">
           <img src="/images/full-logo-light.svg" alt="Rangvanat, Khadi Art by Rangvesh" className="w-44" />
           <p className="mt-6 max-w-xs leading-relaxed text-cream-soft/75">Authentic Khadi, crafted with women artisans in Bardoli, Gujarat.</p>
           <a href={INSTAGRAM} target="_blank" rel="noreferrer" className={`${link} mt-5 inline-flex items-center gap-2`}>
@@ -37,7 +37,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="grid content-start gap-5 text-cream-soft/75">
+        <div className="grid content-start gap-5 text-cream-soft/75 max-md:col-span-2">
           <h3 className={heading}>Visit us</h3>
           <p className="flex gap-3 leading-relaxed"><span className="mt-0.5 flex shrink-0 text-gold"><Location size={20} /></span><a href={MAPS} target="_blank" rel="noreferrer" className={link}>{ADDRESS}</a></p>
           <p className="flex gap-3"><span className="mt-0.5 flex shrink-0 text-gold"><Call size={20} /></span>
