@@ -102,7 +102,12 @@
       "Handcrafted in India"
     ],
     "story": "",
-    "tagline": ""
+    "tagline": "",
+    "images": [
+      "/uploads/products/ccabd6f4-80c4-4d3f-96cc-1b9fa7cd7a45.webp",
+      "/uploads/products/e01518c7-1748-406d-a7e7-127a032d151d.webp",
+      "/uploads/products/5283143e-18ef-4459-802a-999112979f8d.webp"
+    ]
   },
   {
     "code": "RVC-02",
@@ -122,7 +127,12 @@
       "Hand-Painted & Crafted in India"
     ],
     "story": "Inspired by the rhythmic geometry and earthy palette of Indian folk artistry, individually hand-painted on Authentic Khadi, complemented with natural wooden buttons for a contemporary co-ord look.",
-    "tagline": "Earthy Roots. Modern Rhythm."
+    "tagline": "Earthy Roots. Modern Rhythm.",
+    "images": [
+      "/uploads/products/43657955-fe08-4445-82f2-bc4ee46bc00b.webp",
+      "/uploads/products/11ffedfa-21ce-42d5-a32a-0b2275c57f96.webp",
+      "/uploads/products/56333036-8c4a-490a-819c-320ee5503439.webp"
+    ]
   },
   {
     "code": "RVC-03",
@@ -142,7 +152,12 @@
       "Hand-Painted & Crafted in India"
     ],
     "story": "Inspired by the Seven Chakras, symbolizing balance, energy, and inner harmony, hand-painted on Authentic Khadi and thoughtfully detailed with Seven Chakra wooden buttons for the modern woman.",
-    "tagline": "Seven Energies. One Harmony."
+    "tagline": "Seven Energies. One Harmony.",
+    "images": [
+      "/uploads/products/43df496f-03e4-4dfa-93cf-6d33bbe04e2f.webp",
+      "/uploads/products/fd29f82d-8677-428d-b827-a12951c742f7.webp",
+      "/uploads/products/53050eb5-d90e-4a86-bb86-d0d3d6d389bf.webp"
+    ]
   },
   {
     "code": "RVC-04",
@@ -162,7 +177,12 @@
       "Handcrafted in India"
     ],
     "story": "Soft blue flowers with green leaves are delicately hand-embroidered on Authentic White Khadi and finished with hand-applied pearls, for a graceful contemporary co-ord look.",
-    "tagline": "Soft Blooms. Delicate Pearls."
+    "tagline": "Soft Blooms. Delicate Pearls.",
+    "images": [
+      "/uploads/products/3f7c7ebb-694e-4f53-885c-6049c898c19c.webp",
+      "/uploads/products/c7979923-700b-4e77-be40-fb0367e39299.webp",
+      "/uploads/products/7c58cc57-781d-451e-974e-044681b9d9e9.webp"
+    ]
   },
   {
     "code": "RVC-05",
@@ -203,7 +223,12 @@
       "Crafted in India"
     ],
     "story": "Inspired by the rich textile heritage of Assam, this Authentic Khadi co-ord features machine embroidery inspired by traditional Gamosa geometric motifs, thoughtfully reimagined for the contemporary woman.",
-    "tagline": "Threads of Assam. Spirit of Modern India."
+    "tagline": "Threads of Assam. Spirit of Modern India.",
+    "images": [
+      "/uploads/products/49f8b08d-eb9c-4b15-9b97-9d3f13159d2c.webp",
+      "/uploads/products/6a8f1df3-ea68-4be0-8c78-6f9b776b2eb8.webp",
+      "/uploads/products/06d68e60-d902-447f-bfd5-e0494ece6689.webp"
+    ]
   },
   {
     "code": "RVC-07",
@@ -391,7 +416,13 @@
       "Handcrafted in India"
     ],
     "story": "Authentic Khadi is elevated with delicate mirror-work detailing and a modern layered silhouette, creating an understated statement of Indian craftsmanship and contemporary elegance.",
-    "tagline": "Pure Khadi. Refined Elegance."
+    "tagline": "Pure Khadi. Refined Elegance.",
+    "images": [
+      "/uploads/products/0647ed10-19c4-4d83-a3ac-01aeeebb1f82.webp",
+      "/uploads/products/c415a369-774e-4abe-992a-6fc6fe5ff0c5.webp",
+      "/uploads/products/f6df0bbc-3e92-4a56-b023-45f8655ed52d.webp",
+      "/uploads/products/ab198f01-7e21-4614-aa4a-76fd1e316769.webp"
+    ]
   },
   {
     "code": "RVD-01",
@@ -530,7 +561,12 @@
       "Hand-Painted & Handcrafted in India"
     ],
     "story": "Inspired by the Shankh, a timeless symbol of purity and auspiciousness, delicate motifs are individually hand-painted on Authentic Khadi, blending spiritual heritage with contemporary style.",
-    "tagline": "Sacred Symbol. Contemporary Khadi."
+    "tagline": "Sacred Symbol. Contemporary Khadi.",
+    "images": [
+      "/uploads/products/de6310f5-33f2-4abe-b069-ac1aa7d37285.webp",
+      "/uploads/products/00bb56a8-cf4d-4ca5-b9bd-d27bd4b74a3a.webp",
+      "/uploads/products/06f5adc8-c8f2-451f-b0fc-c324700b6f4b.webp"
+    ]
   },
   {
     "code": "RVB-02",
@@ -549,7 +585,13 @@
       "Crafted in India"
     ],
     "story": "Authentic Raw Denim Khadi is shaped into a clean flared bottom with minimal detailing, bringing together the soul of Khadi and the effortless character of denim.",
-    "tagline": "Raw Khadi. Modern Form."
+    "tagline": "Raw Khadi. Modern Form.",
+    "images": [
+      "/uploads/products/8164e1db-cc9f-4d83-ad2f-69fb3e26dbaa.webp",
+      "/uploads/products/24761b1a-2995-4056-84fe-50315ee706c7.webp",
+      "/uploads/products/9974beee-5ead-4297-8651-ca5461a4735b.webp",
+      "/uploads/products/baf0e636-43fb-4e8f-beba-a5793947d628.webp"
+    ]
   },
   {
     "code": "RVS-01",

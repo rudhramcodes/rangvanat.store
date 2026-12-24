@@ -42,7 +42,7 @@ for (const p of products) {
   if (!existsSync(`${UPLOADS_DIR}products/${file}`)) copyFileSync(`${SEED_DIR}images/${file}`, `${UPLOADS_DIR}products/${file}`)
   const image = `/uploads/products/${file}`
   const { upsertedCount } = await Product.updateOne({ code: p.code }, {
-    $setOnInsert: { ...p, slug: slugify(`${p.code} ${p.name}`), category: c.doc._id, price: PRICE_OVERRIDES[p.code] ?? c.price, sizes: c.sizes, images: [image], featured: FEATURED.includes(p.code) },
+    $setOnInsert: { ...p, slug: slugify(`${p.code} ${p.name}`), category: c.doc._id, price: PRICE_OVERRIDES[p.code] ?? c.price, sizes: c.sizes, images: p.images ?? [image], featured: FEATURED.includes(p.code) },
   }, { upsert: true })
   added += upsertedCount
   if (!c.doc.image) c.doc = await Category.findByIdAndUpdate(c.doc._id, { image }, { returnDocument: 'after' })

@@ -25,16 +25,18 @@ const SLIDES = [
     kicker: 'Handwoven Khadi', title: 'Heritage Sarees', text: 'Ramayana, Patola and Krishna, told on Khadi.', cta: 'Shop sarees', to: '/category/sarees',
   },
 ]
+// Letter, word, meaning, and which part of its photo (public/images/home/name-1..9.webp) stays in view. The photos are
+// free-licence Unsplash stand-ins: FdiCN85zhXY, jZJ8IoqaMFo, tEBgGsr0Wsc, xv7DTjnx2YQ, e7xzcIU8SSk, XCd_6nOdzjo, sT9zI42WgAc, uhwjvO5c3BI, YedIOI3w4cE.
 const VALUES = [
-  ['R', 'Roots', 'Rooted in India’s timeless weaving traditions.'],
-  ['A', 'Artisan', 'Celebrating the skilled hands behind every masterpiece.'],
-  ['N', 'Nature', 'Honouring natural fibres and sustainable living.'],
-  ['G', 'Global Recognition', 'Taking India’s heritage from village looms to global recognition.'],
-  ['V', 'Village', 'Where every thread begins.'],
-  ['A', 'Art of Handweaving', 'Each thread is carefully interlaced on the loom, transforming yarn into timeless stories.'],
-  ['N', 'Nation', 'Celebrating the spirit of India, preserving and sharing the nation’s rich handwoven heritage.'],
-  ['A', 'Awareness', 'Creating mindful fashion that honours artisans, preserves tradition, and protects the planet.'],
-  ['T', 'Timeless', 'Fashion that transcends trends, heritage woven into contemporary elegance for generations to come.'],
+  ['R', 'Roots', 'Rooted in India’s timeless weaving traditions.', 'object-[55%_50%]'],
+  ['A', 'Artisan', 'Celebrating the skilled hands behind every masterpiece.', 'object-[50%_15%]'],
+  ['N', 'Nature', 'Honouring natural fibres and sustainable living.', 'object-[50%_60%]'],
+  ['G', 'Global Recognition', 'Taking India’s heritage from village looms to global recognition.', 'object-center'],
+  ['V', 'Village', 'Where every thread begins.', 'object-[85%_60%]'],
+  ['A', 'Art of Handweaving', 'Each thread is carefully interlaced on the loom, transforming yarn into timeless stories.', 'object-right'],
+  ['N', 'Nation', 'Celebrating the spirit of India, preserving and sharing the nation’s rich handwoven heritage.', 'object-[50%_30%]'],
+  ['A', 'Awareness', 'Creating mindful fashion that honours artisans, preserves tradition, and protects the planet.', 'object-[50%_45%]'],
+  ['T', 'Timeless', 'Fashion that transcends trends, heritage woven into contemporary elegance for generations to come.', 'object-[50%_45%]'],
 ]
 
 function HeroSlider() {
@@ -329,9 +331,9 @@ function Values() {
         <h2 id="values-title" className="text-center text-2xl sm:text-[1.75rem] md:text-4xl lg:col-start-2 lg:text-left lg:text-3xl">What our name stands for</h2>
 
         <div aria-hidden className="relative min-h-0 flex-1 overflow-hidden lg:col-start-1 lg:row-span-3 lg:row-start-1">
-          {VALUES.map(([, title], k) => (
-            <img key={title} src={img(`name-${k + 1}`)} alt="" loading={near ? 'eager' : 'lazy'} width="800" height="1000"
-              className={`absolute inset-0 size-full object-cover ${{ Artisan: 'object-center', Village: 'object-bottom' }[title] ?? 'object-top'} transition-[clip-path,scale] duration-900 ease-(--ease-silk) ${k <= active ? 'scale-100 [clip-path:inset(0)]' : 'scale-110 [clip-path:inset(100%_0_0_0)]'}`} />
+          {VALUES.map(([, title, , position], k) => (
+            <img key={title} src={img(`name-${k + 1}`)} alt="" loading={near ? 'eager' : 'lazy'}
+              className={`absolute inset-0 size-full object-cover ${position} transition-[clip-path,scale] duration-900 ease-(--ease-silk) ${k <= active ? 'scale-100 [clip-path:inset(0)]' : 'scale-110 [clip-path:inset(100%_0_0_0)]'}`} />
           ))}
         </div>
 
