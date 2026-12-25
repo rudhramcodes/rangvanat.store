@@ -67,6 +67,11 @@ assert.equal(placed.data.payment.method, 'cod')
 assert.equal((await call('/orders/mine', { cookie: customer })).data.length, 1)
 assert.equal((await call(`/orders/${placed.data._id}`, { method: 'PATCH', cookie: customer, body: { status: 'delivered' } })).status, 403)
 
+// Newsletter: subscribing twice is fine, a bad email is not
+for (const status of [201, 201]) assert.equal((await call('/newsletter', { method: 'POST', body: { email } })).status, status)
+assert.equal((await call('/newsletter', { method: 'POST', body: { email: 'nope' } })).status, 400)
+assert.equal((await call('/newsletter', { method: 'POST', body: { email: { $ne: '' } } })).status, 400)
+
 // Admin
 const admin = (await call('/auth/login', { method: 'POST', body: { email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD } })).cookie
 assert.ok(admin, 'admin login failed')

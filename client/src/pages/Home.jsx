@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { ArrowRight, ChevronLeft, ChevronRight } from '../components/icons'
 import { WhatsappLogo } from '@phosphor-icons/react'
 import { useApi } from '../lib/api'
-import { waLink, CRAFTS, INSTAGRAM } from '../lib/site'
+import { waLink, CRAFTS } from '../lib/site'
 import { Button, IconButton } from '../components/ui'
 import ProductCard, { ProductCardSkeleton } from '../components/ProductCard'
 import VisitStudio from '../components/VisitStudio'
@@ -26,7 +26,7 @@ const SLIDES = [
   },
 ]
 // Letter, word, meaning, and which part of its photo (public/images/home/name-1..9.webp) stays in view. The photos are
-// free-licence Unsplash stand-ins: FdiCN85zhXY, jZJ8IoqaMFo, tEBgGsr0Wsc, xv7DTjnx2YQ, e7xzcIU8SSk, XCd_6nOdzjo, sT9zI42WgAc, uhwjvO5c3BI, YedIOI3w4cE.
+// free-licence Unsplash stand-ins: FdiCN85zhXY, jZJ8IoqaMFo, tEBgGsr0Wsc, xv7DTjnx2YQ, e7xzcIU8SSk, XCd_6nOdzjo, 2Z3Lwe5vnmo, uhwjvO5c3BI, YedIOI3w4cE.
 const VALUES = [
   ['R', 'Roots', 'Rooted in India’s timeless weaving traditions.', 'object-[55%_50%]'],
   ['A', 'Artisan', 'Celebrating the skilled hands behind every masterpiece.', 'object-[50%_15%]'],
@@ -34,7 +34,7 @@ const VALUES = [
   ['G', 'Global Recognition', 'Taking India’s heritage from village looms to global recognition.', 'object-center'],
   ['V', 'Village', 'Where every thread begins.', 'object-[85%_60%]'],
   ['A', 'Art of Handweaving', 'Each thread is carefully interlaced on the loom, transforming yarn into timeless stories.', 'object-right'],
-  ['N', 'Nation', 'Celebrating the spirit of India, preserving and sharing the nation’s rich handwoven heritage.', 'object-[50%_30%]'],
+  ['N', 'Nation', 'Celebrating the spirit of India, preserving and sharing the nation’s rich handwoven heritage.', 'object-[45%_50%]'],
   ['A', 'Awareness', 'Creating mindful fashion that honours artisans, preserves tradition, and protects the planet.', 'object-[50%_45%]'],
   ['T', 'Timeless', 'Fashion that transcends trends, heritage woven into contemporary elegance for generations to come.', 'object-[50%_45%]'],
 ]
@@ -192,13 +192,12 @@ function HeroSlider() {
 // Left-to-right underline (same as the Header links), drawn when the parent .group is hovered or focused.
 const groupUnderline = 'relative after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:origin-right after:scale-x-0 after:bg-maroon after:transition-transform after:duration-300 after:ease-(--ease-silk) group-hover:after:origin-left group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100'
 
-function ViewAll({ to, href, children }) {
-  const Tag = to ? Link : 'a'
+function ViewAll({ to, children }) {
   return (
-    <Tag {...(to ? { to } : { href, target: '_blank', rel: 'noreferrer' })} className="group -mb-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-maroon">
+    <Link to={to} className="group -mb-2 inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-ink transition-colors hover:text-maroon">
       <span className={groupUnderline}>{children}</span>
       <span className="flex transition-transform duration-300 ease-(--ease-silk) group-hover:translate-x-1"><ArrowRight size={16} /></span>
-    </Tag>
+    </Link>
   )
 }
 
@@ -428,22 +427,6 @@ function JacketEdit() {
   )
 }
 
-function Community() {
-  return (
-    <section className="container-x pb-16 md:pb-24">
-      <SectionHead title="Khadi, up close"><ViewAll href={INSTAGRAM}>Instagram</ViewAll></SectionHead>
-      {/* One link for all six; the heading's link is the one keyboards and screen readers use. */}
-      <a href={INSTAGRAM} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden className="mt-8 grid grid-cols-3 gap-2 md:mt-10 md:gap-4 lg:grid-cols-6">
-        {[1, 2, 3, 4, 5, 6].map((k) => (
-          <span key={k} className="aspect-square overflow-hidden bg-line/40">
-            <img src={img(`gram-${k}`)} alt="" loading="lazy" width="560" height="560" className="size-full object-cover transition duration-700 ease-(--ease-silk) hover:scale-[1.03]" />
-          </span>
-        ))}
-      </a>
-    </section>
-  )
-}
-
 export default function Home() {
   return (
     <>
@@ -455,7 +438,6 @@ export default function Home() {
       <Founder />
       <ShopByCraft />
       <JacketEdit />
-      <Community />
       <VisitStudio />
     </>
   )
