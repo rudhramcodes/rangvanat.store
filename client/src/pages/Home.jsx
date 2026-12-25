@@ -6,6 +6,7 @@ import { useApi } from '../lib/api'
 import { waLink, CRAFTS } from '../lib/site'
 import { Button, IconButton } from '../components/ui'
 import ProductCard, { ProductCardSkeleton } from '../components/ProductCard'
+import Newsletter from '../components/Newsletter'
 import VisitStudio from '../components/VisitStudio'
 
 // Home page content is static by design; products and categories come from the API.
@@ -439,6 +440,7 @@ export default function Home() {
       <ShopByCraft />
       <JacketEdit />
       <VisitStudio />
+      <Newsletter />
     </>
   )
 }

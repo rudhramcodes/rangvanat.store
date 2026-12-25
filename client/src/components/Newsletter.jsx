@@ -1,12 +1,10 @@
 import { useState } from 'react'
-import { useLocation } from 'react-router'
 import { api } from '../lib/api'
 import { Message } from './icons'
 import { Button, Input } from './ui'
 
-// Sits above the footer on every page except the bag, where nothing should compete with checkout.
+// Closes the homepage, just above the footer.
 export default function Newsletter() {
-  const { pathname } = useLocation()
   const [email, setEmail] = useState('')
   const [state, setState] = useState({})
 
@@ -22,7 +20,6 @@ export default function Newsletter() {
     }
   }
 
-  if (pathname === '/cart') return null
   return (
     <section className="border-t border-line bg-cream">
       <div className="container-x py-16 text-center md:py-24">

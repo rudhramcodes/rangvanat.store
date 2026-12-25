@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router'
 import { CartProvider } from './lib/cart'
 import Header from './components/Header'
-import Newsletter from './components/Newsletter'
 import Footer from './components/Footer'
 import Floating from './components/Floating'
 import { Button } from './components/ui'
@@ -45,7 +44,6 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
-        <Newsletter />
         <Footer />
         <Floating />
       </CartProvider>

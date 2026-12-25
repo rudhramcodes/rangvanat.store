@@ -42,14 +42,15 @@ const BRAND_TEAM = [
   ['Smita Kapadia', 'Beauty & Grooming Specialist'],
   ['Mishri Tank', 'Brand Model'],
 ]
+// Artisans also get a photo (images/team) of their kind of work. These are our pieces, not portraits.
 const ARTISANS = [
-  ['Mamtaben', 'Hanging & Embellishment Artisan'],
-  ['Hetal', 'Hand Stitching Artisan'],
-  ['Jyotiben', 'Traditional Hand Embroidery Artisan'],
-  ['Jesalben', 'Hand Painting Artist'],
-  ['Archnaben', 'Fabric Dyeing Artisan'],
-  ['Nazia', 'Garment Tailoring Artisan'],
-  ['Nimisha', 'Heritage Mehndi Artist'],
+  ['Mamtaben', 'Hanging & Embellishment Artisan', 'embellishment', 'Saree border with green and gold tassels'],
+  ['Hetal', 'Hand Stitching Artisan', 'stitching', 'Orange stitched edging on an ivory Khadi top'],
+  ['Jyotiben', 'Traditional Hand Embroidery Artisan', 'embroidery', 'Red and orange embroidered flowers on a Khadi coat'],
+  ['Jesalben', 'Hand Painting Artist', 'painting', 'A hand painting maroon flowers onto Khadi'],
+  ['Archnaben', 'Fabric Dyeing Artisan', 'dyeing', 'Deep purple dupatta with white motifs'],
+  ['Nazia', 'Garment Tailoring Artisan', 'tailoring', 'Tied belt and lace edge of a white Khadi jacket'],
+  ['Nimisha', 'Heritage Mehndi Artist', 'mehndi', 'Mandala motifs on beige Khadi'],
 ]
 const MENTORS = [
   ['Yoginiben', 'CEO, Swaraj Ashram, Bardoli'],
@@ -195,36 +196,50 @@ function Vision() {
   )
 }
 
-function People({ title, people }) {
+function People({ title, people, className, columns = '', children }) {
   return (
-    <div className="rounded-[20px] bg-cream px-6 pb-4 pt-6 md:px-7 md:pt-7">
-      <h3 className="text-2xl md:text-[1.75rem]">{title}</h3>
-      <dl className="mt-4">
+    <div className={`flex flex-col rounded-[20px] px-5 py-6 md:p-7 ${className}`}>
+      <h3 className="text-[1.6rem]">{title}</h3>
+      <dl className={`mt-5 grid gap-x-7 gap-y-4 ${columns}`}>
         {people.map(([name, role]) => (
-          <div key={name} className="border-t border-line py-3">
+          <div key={name}>
             <dt className="font-semibold text-ink">{name}</dt>
-            <dd className="text-[0.95rem] text-ink-soft">{role}</dd>
+            <dd className="text-[0.95rem] leading-snug text-ink/85">{role}</dd>
           </div>
         ))}
       </dl>
+      {children}
     </div>
   )
 }
 
 function Team() {
   return (
-    <section className="container-x py-20 md:py-28">
-      <div className="text-center">
-        <h2 className="text-4xl md:text-6xl">United by heritage, driven by creativity</h2>
-        <p className="mx-auto mt-5 max-w-[48ch] text-lg leading-relaxed text-ink-soft">The Vamarang of Rangvanat: the people behind our designs, our crafts and our studio.</p>
-      </div>
-      <div className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-        <People title="Brand & Leadership" people={BRAND_TEAM} />
-        <div className="grid gap-4 max-lg:order-last md:max-lg:col-span-2 md:max-lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-6">
-          <People title="Pillars of Rangvanat" people={PILLARS} />
-          <People title="Heritage & Mentorship" people={MENTORS} />
+    <section className="mb-16 mt-20 bg-[#fcf1e4] py-16 md:mb-24 md:mt-28 md:py-24">
+      <div className="container-x">
+        <div className="text-center">
+          <h2 className="text-4xl text-maroon-deep md:text-6xl">United by heritage, driven by creativity</h2>
+          <p className="mx-auto mt-5 max-w-[48ch] text-balance text-lg leading-relaxed text-ink-soft">The Vamarang of Rangvanat: the people behind our designs, our crafts and our studio.</p>
         </div>
-        <People title="Artisan Team" people={ARTISANS} />
+        {/* Seven arches in a row; below lg they swipe sideways. */}
+        <ul aria-label="Artisan Team" className="-mx-5 mt-10 flex snap-x scroll-px-5 gap-3.5 overflow-x-auto px-5 pb-1 text-center [scrollbar-width:none] md:-mx-10 md:mt-14 md:scroll-px-10 md:px-10 lg:mx-0 lg:grid lg:grid-cols-7 lg:overflow-visible lg:px-0 xl:gap-4.5">
+          {ARTISANS.map(([name, role, photo, alt]) => (
+            <li key={name} className="w-[42%] max-w-44 shrink-0 snap-start lg:w-auto lg:max-w-none">
+              <div className="rounded-t-full border border-b-0 border-gold-deep/70 px-1.25 pt-1.25">
+                <img src={`/images/team/${photo}.webp`} alt={alt} loading="lazy" width="300" height="470" className="aspect-[3/4.7] w-full rounded-t-full object-cover" />
+              </div>
+              <h3 className="mt-4 text-[1.35rem] xl:text-2xl">{name}</h3>
+              <p className="mt-1 text-balance text-sm leading-snug text-ink-soft">{role}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-10 grid gap-3 md:mt-14 md:grid-cols-2 md:gap-4.5 xl:grid-cols-[1fr_2fr_1.15fr]">
+          <People title="Pillars of Rangvanat" people={PILLARS} className="bg-[#f3dca6] text-[#6b4a0c]">
+            <img src="/images/crafts/khadi.webp" alt="" loading="lazy" className="mt-auto w-full max-w-72 self-center pt-6 brightness-[.55]" />
+          </People>
+          <People title="Brand & Leadership" people={BRAND_TEAM} columns="sm:grid-cols-2" className="bg-[#d3e0cd] text-[#24503a] md:max-xl:order-last md:max-xl:col-span-2" />
+          <People title="Heritage & Mentorship" people={MENTORS} className="bg-[#f3cfc4] text-maroon" />
+        </div>
       </div>
     </section>
   )
