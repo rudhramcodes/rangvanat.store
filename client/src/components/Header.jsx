@@ -315,7 +315,7 @@ function Bag({ menuOpen }) {
 
   return (
     <div className="relative">
-      <IconButton ref={icon} to="/cart" label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}>
+      <IconButton ref={icon} to="/cart" label={`Bag, ${count} ${count === 1 ? 'item' : 'items'}`}>
         <span data-bag-ring aria-hidden className="pointer-events-none absolute inset-0 rounded-md border-2 border-gold opacity-0" />
         <span data-bag-icon className="flex"><Bag2 size={24} /></span>
         <CountBadge count={flying ? justAdded.before : count} />
