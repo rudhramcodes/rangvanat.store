@@ -72,7 +72,7 @@ export default function Cart() {
       )}
 
       {items.length === 0 ? <Empty /> : (
-        <section className="container-x grid grid-cols-1 gap-10 pb-20 pt-10 md:pt-14 lg:grid-cols-[1fr_380px] lg:gap-14 xl:gap-20">
+        <section className="container-x grid grid-cols-1 gap-10 pb-20 pt-10 md:pt-14 xl:grid-cols-[1fr_380px] xl:gap-20">
           <div>
             <h1 className="mb-4 text-3xl md:mb-8 md:text-4xl">Shopping Bag.</h1>
             {/* Column labels for the line table on wide screens. */}
@@ -97,7 +97,7 @@ export default function Cart() {
             </div>
           </div>
 
-          <aside aria-labelledby="summary-title" className="lg:sticky lg:top-[calc(var(--chrome)-12px)] lg:self-start">
+          <aside aria-labelledby="summary-title" className="xl:sticky xl:top-[calc(var(--chrome)-12px)] xl:self-start">
             <h2 id="summary-title" className="text-3xl md:text-4xl">Summary</h2>
             <div className="mt-5 rounded-xl border border-line bg-white/70 px-5 pt-2">
               <dl className="divide-y divide-dashed divide-line text-[0.95rem]">
