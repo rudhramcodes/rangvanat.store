@@ -202,7 +202,12 @@
       "Crafted in India"
     ],
     "story": "Where the rugged character of Denim Khadi meets the poetic beauty of Indian nature, digitally illustrated with birds and blossoms, creating a bold dialogue between heritage and contemporary fashion.",
-    "tagline": "Denim Reimagined. Heritage Reborn."
+    "tagline": "Denim Reimagined. Heritage Reborn.",
+    "images": [
+      "/uploads/products/aadd889c-17a7-4a70-be58-4ecef8c58d2c.webp",
+      "/uploads/products/87343862-1441-43db-aeba-c4ac9c426c23.webp",
+      "/uploads/products/0e99e734-c840-4694-95b7-28c0d09bfa4b.webp"
+    ]
   },
   {
     "code": "RVC-06",
@@ -250,7 +255,12 @@
       "Crafted in India"
     ],
     "story": "Inspired by the rhythm, symmetry, and balance of Indian ornamental geometry, delicately machine-embroidered along the edges of Authentic Khadi, where minimalism becomes the canvas for heritage.",
-    "tagline": "Sacred Rhythm. Modern Form."
+    "tagline": "Sacred Rhythm. Modern Form.",
+    "images": [
+      "/uploads/products/10701043-e988-4cbe-8234-db5eb5856d80.webp",
+      "/uploads/products/231ecb8e-5467-458d-8a77-7080d29a9107.webp",
+      "/uploads/products/d5302f6a-a076-474d-ab24-beca9a2d2f99.webp"
+    ]
   },
   {
     "code": "RVJ-01",
@@ -542,7 +552,12 @@
       "Crafted in India"
     ],
     "story": "Inspired by delicate blossoms, soft pastel hues, and the playful charm of youthful femininity, beautifully machine-embroidered on Authentic White Khadi for a fresh, graceful, and contemporary look.",
-    "tagline": "Playful Blooms. Timeless Khadi."
+    "tagline": "Playful Blooms. Timeless Khadi.",
+    "images": [
+      "/uploads/products/39e0c3bf-39b4-4bc8-878f-22a8e64324dc.webp",
+      "/uploads/products/3a9f8f62-ff42-4014-be75-7714bf095c86.webp",
+      "/uploads/products/5b110b68-7639-4ec3-b2e6-89914b126e0c.webp"
+    ]
   },
   {
     "code": "RVB-01",
@@ -765,7 +780,13 @@
       "Crafted in India"
     ],
     "story": "Subtle heritage motifs are digitally printed on Authentic Raw Denim Khadi and tailored into a contemporary men's Modi jacket, blending Indian tradition with refined modern style.",
-    "tagline": "Heritage Tailored. Modern India."
+    "tagline": "Heritage Tailored. Modern India.",
+    "images": [
+      "/uploads/products/6c5297d0-607b-411d-84ee-7430c30dc4d3.webp",
+      "/uploads/products/96ca765f-7e86-4a50-b4bc-38fd22edfad1.webp",
+      "/uploads/products/1c77ae86-9ddf-40ab-a991-9280e012bbcb.webp",
+      "/uploads/products/fc50b7e3-cf51-45a1-9d7b-d0b4769759eb.webp"
+    ]
   },
   {
     "code": "RVM-02",
@@ -785,6 +806,12 @@
       "Hand-Painted & Handcrafted in India"
     ],
     "story": "Inspired by the Charkha, a symbol of self-reliance and Swadeshi, the motif is individually hand-painted on Authentic Khadi and reimagined for contemporary Indian menswear.",
-    "tagline": "Spirit of Swadeshi. Hand-Painted on Khadi."
+    "tagline": "Spirit of Swadeshi. Hand-Painted on Khadi.",
+    "images": [
+      "/uploads/products/ad1d4fab-3255-476c-8606-e81625d536dc.webp",
+      "/uploads/products/f1e924d9-d69a-4da6-8ccf-b85633c80e78.webp",
+      "/uploads/products/03fd7f50-05ff-4365-bd99-1ef976db82f9.webp",
+      "/uploads/products/5783838d-9bac-4c53-9ed5-f9b80fe87282.webp"
+    ]
   }
 ]
