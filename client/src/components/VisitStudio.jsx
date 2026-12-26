@@ -2,10 +2,10 @@ import { ADDRESS, PHONES, EMAIL, MAPS } from '../lib/site'
 import { Button } from './ui'
 
 // Closing block on Home and Our Story.
-export default function VisitStudio() {
+export default function VisitStudio({ className = '' }) {
   return (
     <section className="container-x pb-16 md:pb-24">
-      <div className="relative overflow-hidden bg-cream">
+      <div className={`relative overflow-hidden bg-cream ${className}`}>
         {/* Khadi from the studio, fading into the card. */}
         <img src="/images/home/studio.webp" alt="" loading="lazy" width="585" height="460" className="aspect-[2/1] w-full object-cover md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:h-full md:w-1/2 md:[mask-image:linear-gradient(to_right,transparent,#000_45%)]" />
         <div className="relative px-5 py-9 md:w-[56%] md:px-10 xl:w-1/2 md:py-16">

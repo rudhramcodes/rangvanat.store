@@ -4,8 +4,8 @@ import { WhatsappLogo } from '@phosphor-icons/react'
 import { useApi, inr } from '../lib/api'
 import { useCart } from '../lib/cart'
 import { waLink } from '../lib/site'
-import { Button } from '../components/ui'
-import { ArrowLeft, Bag2, CloseSquare } from '../components/icons'
+import { Button, IconButton } from '../components/ui'
+import { ArrowLeft, Bag2, Delete } from '../components/icons'
 import ProductCard, { ProductCardSkeleton } from '../components/ProductCard'
 
 const MAX_QTY = 10 // the cart caps a line at 10
@@ -59,8 +59,7 @@ export default function Cart() {
             <li aria-current="page" className="text-ink">Your bag</li>
           </ol>
         </nav>
-        {/* Visible title removed by design; the breadcrumb names the page, this keeps it for screen readers. */}
-        <h1 className="sr-only">Your bag</h1>
+        {items.length === 0 && <h1 className="sr-only">Your bag</h1>}
       </div>
 
       {removed && (
@@ -73,8 +72,9 @@ export default function Cart() {
       )}
 
       {items.length === 0 ? <Empty /> : (
-        <section className="container-x grid gap-10 pb-20 pt-10 md:pt-14 lg:grid-cols-[1fr_380px] lg:gap-14 xl:gap-20">
+        <section className="container-x grid grid-cols-1 gap-10 pb-20 pt-10 md:pt-14 xl:grid-cols-[1fr_380px] xl:gap-20">
           <div>
+            <h1 className="mb-4 text-3xl md:mb-8 md:text-4xl">Shopping Bag.</h1>
             {/* Column labels for the line table on wide screens. */}
             <div className="hidden grid-cols-[1fr_120px_130px_110px] gap-6 border-b border-line pb-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft md:grid">
               <span>Product</span><span>Price</span><span>Quantity</span><span className="text-right">Total</span>
@@ -92,13 +92,13 @@ export default function Cart() {
               </Link>
               <button type="button" onClick={clearBag}
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink-soft transition-colors hover:text-maroon">
-                <CloseSquare size={18} /> Clear shopping bag
+                <Delete size={18} /> Clear shopping bag
               </button>
             </div>
           </div>
 
-          <aside aria-labelledby="summary-title" className="lg:sticky lg:top-[calc(var(--chrome)-12px)] lg:self-start">
-            <h2 id="summary-title" className="font-sans text-2xl font-bold uppercase tracking-[0.02em] text-ink">Summary</h2>
+          <aside aria-labelledby="summary-title" className="xl:sticky xl:top-[calc(var(--chrome)-12px)] xl:self-start">
+            <h2 id="summary-title" className="text-3xl md:text-4xl">Summary</h2>
             <div className="mt-5 rounded-xl border border-line bg-white/70 px-5 pt-2">
               <dl className="divide-y divide-dashed divide-line text-[0.95rem]">
                 <div className="grid gap-3 py-4">
@@ -122,7 +122,7 @@ export default function Cart() {
               className="mt-5 w-full rounded-full! bg-maroon-deep! uppercase tracking-[0.08em] hover:bg-ink!">Checkout</Button>
             <Button href={order} target="_blank" rel="noreferrer" variant="outline" size="lg"
               className="mt-3 w-full rounded-full! border-line! bg-white/60 uppercase tracking-[0.08em] text-ink! hover:border-maroon! hover:bg-cream-soft! hover:text-maroon!">
-              <WhatsappLogo size={20} weight="fill" className="text-[#25d366]" /> Order on WhatsApp
+              <WhatsappLogo size={20} weight="fill" className="shrink-0 text-[#25d366]" /> Order on WhatsApp
             </Button>
           </aside>
         </section>
@@ -167,20 +167,24 @@ function Line({ line, price, unavailable, slug, onQty, onRemove }) {
   const { product, size, qty } = line
   const to = `/product/${slug}`
   return (
-    <li className="grid grid-cols-[88px_1fr] gap-x-4 gap-y-3 border-b border-line py-6 md:grid-cols-[1fr_120px_130px_110px] md:items-center md:gap-6">
-      <div className="flex gap-4 md:col-span-1">
-        <Link to={to} className="block w-[88px] shrink-0 overflow-hidden bg-cream-soft ring-1 ring-line md:w-24">
+    <li className="grid grid-cols-[72px_1fr] items-center gap-x-4 gap-y-3 border-b border-line py-6 md:grid-cols-[1fr_120px_130px_110px] md:gap-6">
+      <div className="flex items-center gap-4">
+        <Link to={to} className="block w-[72px] shrink-0 overflow-hidden bg-cream-soft ring-1 ring-line">
           <img src={product.image} alt={product.name} loading="lazy" className={`aspect-[3/4] w-full object-cover object-top ${unavailable ? 'opacity-50' : ''}`} />
         </Link>
-        <div className="hidden min-w-0 md:block"><LineText product={product} size={size} to={to} unavailable={unavailable} onRemove={onRemove} /></div>
+        <div className="hidden min-w-0 md:block"><LineText product={product} size={size} to={to} unavailable={unavailable} /></div>
       </div>
 
       {/* Phones: details beside the photo, then price, quantity and total under it. */}
-      <div className="min-w-0 md:hidden"><LineText product={product} size={size} to={to} unavailable={unavailable} onRemove={onRemove} price={price} /></div>
+      <div className="min-w-0 md:hidden"><LineText product={product} size={size} to={to} unavailable={unavailable} price={price} /></div>
 
       <p className="hidden tabular-nums text-ink md:block">{inr(price)}</p>
       <div className="col-span-2 flex items-center justify-between gap-4 md:col-span-1 md:block">
-        <Stepper qty={qty} onQty={onQty} disabled={unavailable} label={product.name} />
+        {/* Wide screens: the remove button hangs in the column gap, so the stepper stays under its heading. */}
+        <div className="-ml-3 flex items-center gap-1 md:-ml-12">
+          <IconButton label={`Remove ${product.name} from your bag`} onClick={onRemove}><Delete size={20} /></IconButton>
+          <Stepper qty={qty} onQty={onQty} disabled={unavailable} label={product.name} />
+        </div>
         <p className="font-semibold tabular-nums text-maroon md:hidden">{unavailable ? '—' : inr(price * qty)}</p>
       </div>
       <p className="hidden text-right font-semibold tabular-nums text-maroon md:block">{unavailable ? '—' : inr(price * qty)}</p>
@@ -188,7 +192,7 @@ function Line({ line, price, unavailable, slug, onQty, onRemove }) {
   )
 }
 
-function LineText({ product, size, to, unavailable, onRemove, price }) {
+function LineText({ product, size, to, unavailable, price }) {
   return (
     <>
       <p className="text-xs font-medium text-ink-soft">{product.code}</p>
@@ -196,10 +200,6 @@ function LineText({ product, size, to, unavailable, onRemove, price }) {
       <p className="mt-1 text-sm text-ink-soft">Size: {size || 'One size'}</p>
       {price != null && <p className="mt-1 text-sm tabular-nums text-ink">{inr(price)}</p>}
       {unavailable && <p className="mt-1.5 inline-block rounded-md bg-maroon/10 px-2 py-0.5 text-xs font-semibold text-maroon">No longer available</p>}
-      <button type="button" onClick={onRemove} aria-label={`Remove ${product.name} from your bag`}
-        className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-sm text-ink-soft transition-colors hover:text-maroon">
-        <CloseSquare size={16} /> Remove
-      </button>
     </>
   )
 }

@@ -6,6 +6,7 @@ import { notFound, errorHandler } from './middlewares/error.middleware.js'
 import healthRoutes from './modules/health/health.routes.js'
 import authRoutes from './modules/auth/auth.routes.js'
 import catalogRoutes from './modules/catalog/catalog.routes.js'
+import newsletterRoutes from './modules/newsletter/newsletter.routes.js'
 import ordersRoutes from './modules/orders/orders.routes.js'
 
 export const app = express()
@@ -19,6 +20,7 @@ app.use('/uploads/products', express.static(`${SEED_DIR}images`, { maxAge: '30d'
 app.use('/api/health', healthRoutes)
 app.use('/api/auth', authRoutes)
 app.use('/api/orders', ordersRoutes)
+app.use('/api/newsletter', newsletterRoutes)
 app.use('/api', catalogRoutes)
 app.use('/api', notFound)
 

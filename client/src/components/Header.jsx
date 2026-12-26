@@ -166,7 +166,7 @@ function Drawer({ open, onClose, categories }) {
       <div onClick={onClose} aria-hidden
         className={`absolute inset-0 bg-ink/45 backdrop-blur-[3px] transition-opacity duration-500 ease-(--ease-silk) ${open ? 'opacity-100' : 'opacity-0'}`} />
       <nav aria-label="Mobile" role="dialog" aria-modal="true"
-        className={`absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col bg-cream-soft shadow-[30px_0_60px_-30px_rgba(58,29,16,0.5)] transition-transform duration-500 ease-(--ease-silk) ${open ? 'translate-x-0' : '-translate-x-full'}`}>
+        className={`absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col bg-cream-soft transition-[translate,box-shadow] duration-500 ease-(--ease-silk) ${open ? 'translate-x-0 shadow-[30px_0_60px_-30px_rgba(58,29,16,0.5)]' : '-translate-x-full'}`}>
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-line pl-5 pr-3">
           <Logo onClick={onClose} />
           <IconButton ref={closeBtn} label="Close menu" onClick={onClose}
@@ -315,7 +315,7 @@ function Bag({ menuOpen }) {
 
   return (
     <div className="relative">
-      <IconButton ref={icon} to="/cart" label={`Cart, ${count} ${count === 1 ? 'item' : 'items'}`}>
+      <IconButton ref={icon} to="/cart" label={`Bag, ${count} ${count === 1 ? 'item' : 'items'}`}>
         <span data-bag-ring aria-hidden className="pointer-events-none absolute inset-0 rounded-md border-2 border-gold opacity-0" />
         <span data-bag-icon className="flex"><Bag2 size={24} /></span>
         <CountBadge count={flying ? justAdded.before : count} />

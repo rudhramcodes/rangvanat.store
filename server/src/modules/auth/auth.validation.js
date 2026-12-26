@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-const email = z.string({ error: 'Email is required' }).trim().toLowerCase().regex(/^\S+@\S+\.\S+$/, 'Enter a valid email')
+export const email = z.string({ error: 'Email is required' }).trim().toLowerCase().regex(/^\S+@\S+\.\S+$/, 'Enter a valid email')
 
 export const registerSchema = z.object({
   body: z.object({
